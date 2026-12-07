@@ -904,6 +904,7 @@ export const enSidebar: DefaultTheme.Sidebar = {
                 { text: "Crush", link: "/practices/technical/crush/" },
                 { text: "Cursor", link: "/practices/technical/cursor/" },
                 { text: "DeepSeek Harness", link: "/practices/technical/deepseek-harness/" },
+                { text: "DeepSeek Harness Plugin", link: "/practices/technical/deepseek-harness-plugin/" },
                 { text: "Kilo Code", link: "/practices/technical/kilo-code/" },
                 { text: "Open Code", link: "/practices/technical/open-code/" },
                 { text: "Roo Code", link: "/practices/technical/roo-code/" },
@@ -918,6 +919,7 @@ export const enSidebar: DefaultTheme.Sidebar = {
                 { text: "New API", link: "/practices/technical/new-api/" },
                 { text: "Open WebUI", link: "/practices/technical/open-webui/" },
                 { text: "OpenClaw", link: "/practices/technical/openclaw/" },
+                { text: "WorkSwarm", link: "/practices/technical/workswarm/" },
               ]
             },
           ]

@@ -17,6 +17,7 @@ Configure AGIOne as a model provider in mainstream AI coding tools, covering IDE
 | [Crush](./crush/) | Install Crush and use AGIOne as the model provider |
 | [Cursor](./cursor/) | Install Cursor and use AGIOne as the model provider |
 | [DeepSeek Harness](./deepseek-harness/) | Add AGIOne as a model provider in DeepSeek Harness |
+| [DeepSeek Harness Plugin](./deepseek-harness-plugin/) | Use the AGIOne plugin to import models and view quotas in DeepSeek Harness |
 | [Kilo Code](./kilo-code/) | Integrate AGIOne with Kilo Code |
 | [Open Code](./open-code/) | Integrate AGIOne with Open Code |
 | [Roo Code](./roo-code/) | Integrate AGIOne with Roo Code |
@@ -32,3 +33,4 @@ Call AGIOne models from application orchestration and workflow platforms to comp
 | [New API](./new-api/) | Integrate AGIOne Doubao video generation models into New API |
 | [Open WebUI](./open-webui/) | Create model conversations with Open WebUI |
 | [OpenClaw](./openclaw/) | Integrate AGIOne with OpenClaw |
+| [WorkSwarm](./workswarm/) | View AGIOne models and quotas in the WorkSwarm left pane |

@@ -17,6 +17,7 @@
 | [Crush](./crush/) | 安装 Crush 并使用 AGIOne 作为模型提供商 |
 | [Cursor](./cursor/) | 安装 Cursor 并使用 AGIOne 作为模型提供商 |
 | [DeepSeek Harness](./deepseek-harness/) | 在 DeepSeek Harness 中添加 AGIOne 作为模型提供商 |
+| [DeepSeek Harness 插件](./deepseek-harness-plugin/) | 使用 AGIOne 插件在 DeepSeek Harness 中导入模型并查看额度 |
 | [Kilo Code](./kilo-code/) | 将 AGIOne 集成到 Kilo Code |
 | [Open Code](./open-code/) | 将 AGIOne 集成到 Open Code |
 | [Roo Code](./roo-code/) | 将 AGIOne 集成到 Roo Code |
@@ -32,3 +33,4 @@
 | [New API](./new-api/) | 在 New API 中接入 AGIOne 豆包视频生成模型 |
 | [Open WebUI](./open-webui/) | 使用 Open WebUI 创建模型对话 |
 | [OpenClaw](./openclaw/) | 将 AGIOne 集成到 OpenClaw |
+| [九问 WorkSwarm](./workswarm/) | 在九问 WorkSwarm 左栏查看 AGIOne 模型与额度 |
