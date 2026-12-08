@@ -2,6 +2,8 @@
 
 This guide explains how to configure AGIOne through **Custom model API**, fetch its model list, and select a model for a response test in DeepSeek Harness.
 
+If you already use the AGIOne plugin, you can take the [plugin route](../deepseek-harness-plugin/) instead and skip filling each provider field.
+
 ## Before You Start
 
 1. Install and open DeepSeek Harness. Visit [DeepSeek Harness](https://www.deepseek.com/en/harness/) and follow the official release instructions for downloads. This guide starts with an installed client.

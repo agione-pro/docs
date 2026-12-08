@@ -2,6 +2,8 @@
 
 本文介绍如何通过 **自定义模型 API**，在 DeepSeek Harness 中配置 AGIOne、获取模型列表并选择模型进行测试。
 
+若已安装 AGIOne 插件，可改用[插件方式](../deepseek-harness-plugin/)，省去逐个填写提供商字段。
+
 ## 开始前准备
 
 1. 安装并打开 DeepSeek Harness。产品入口为 [DeepSeek Harness](https://www.deepseek.com/harness/)，下载方式以官方发布说明为准。本文从已安装的客户端开始。
