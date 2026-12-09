@@ -10,13 +10,24 @@ Use one model key with the **AGIOne models and usage** plugin to list and import
 ## Install the Plugin
 
 1. Open the [installation guide on GitHub](https://github.com/agione-ai/agione-dsh/blob/main/INSTALL.md) and follow its download link to get the `.tgz` package. For compatibility, check the release notes or `engines.dsh` in `package.json` at the matching tag. Do not use a source archive or extract the `.tgz`.
-2. Open **Plugins → Add Plugin** in Harness. Select the package or paste its full local path.
-3. Check that **AGIOne models and usage** is enabled in the plugin list.
+2. In Harness, open **Plugins** and click **Add plugin** to select the package. To paste its path instead, open the menu next to **Add plugin** and choose **Install a third-party plugin**.
+
+   ![The menu next to Add plugin shows Install a third-party plugin](./images/deepseek-harness-install-entry.png)
+
+   In the **Add plugin** dialog, paste the full local path to the `.tgz` package into **Package name or address**, then click **Install**.
+
+   ![The Add plugin dialog with an empty path field and the Install button](./images/deepseek-harness-install-dialog.png)
+
+3. When installation finishes, click **Enable now**. Under **Installed plugins**, check that the switch next to **AGIOne models and usage** is on.
+
+   ![The switch next to AGIOne models and usage is on](./images/deepseek-harness-plugin-enabled.png)
 
 ## Import AGIOne Models
 
-1. Open **Plugins → AGIOne models and usage** and check **Current site**. If it is not the site that issued your key, open **Advanced settings (optional)**, enter the trusted AGIOne HTTPS address that matches your key, and click **Save site**. Switching sites does not move saved keys or imported models.
+1. Open **Plugins → AGIOne models and usage** and check **Current site**. The plugin defaults to `https://agione.pro`. If a different site issued your key, open **Advanced settings (optional)**. In **AGIOne site**, enter the trusted HTTPS address of the site that issued the key, then click **Save site**. Confirm that **Current site** shows that address before entering the key. Switching sites does not move saved keys or imported models.
 2. Under **Models**, enter your **Model API Key** and click **Save key and refresh models**. If the key is already saved for this site, click **Refresh models**.
+
+   ![The Models section after switching sites, with an empty Model API Key field and the Save key and refresh models button](./images/deepseek-harness-model-key.png)
 3. Select your models and click **Add to native model settings**. The plugin uses the first protocol AGIOne lists for each model. If it cannot confirm or support that protocol, it does not import the selection.
 
 ## Verify the Connection and Check Usage
