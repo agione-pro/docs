@@ -1,51 +1,63 @@
 # View AGIOne Models and Quotas in WorkSwarm
 
-Open **AGIOne** in the WorkSwarm sidebar to see which models your model API key can access, check the key's quota, and look up published protocols. The app does not add models to WorkSwarm or run inference.
+Install the **AGIOne Models and Quotas** system extension to look up available models, published protocols, and quotas in WorkSwarm **Settings**. The extension does not add models, run inference, or look up bills. Screenshots use sample data.
 
 ## Before You Begin
 
-1. Install [openJiuwen WorkSwarm](https://openjiuwen.com/en/workswarm) for **Windows (personal desktop edition)**. This guide does not cover the team edition or remote hosts. The steps below use the app's Chinese labels.
-2. Sign in to your AGIOne site and get a **model API key** from that site. You don't need a system access key to view models or check the model key's quota.
-3. Follow the [AGIOne for WorkSwarm installation guide on GitHub](https://github.com/agione-ai/agione-jiuwen#install). Check the linked release notes for compatibility and download the installation package, not a source archive. Do not use the WorkSwarm Extensions marketplace.
+1. Install [openJiuwen WorkSwarm](https://openjiuwen.com/en/workswarm) for **Windows (personal desktop edition)**. These steps apply to WorkSwarm `0.2.10` with the AGIOne system extension `1.2.3`. They do not apply to WorkSwarm `0.2.9`, the team edition, remote hosts, or the legacy sidebar app.
+2. Get a **model API key** from your AGIOne site. You do not need system access credentials to look up models or check the model key quota.
+3. See the [new system extension's installation guide on GitHub](https://github.com/agione-ai/agione-jiuwen/blob/main/agione-system-extension/README_EN.md#install-and-open). Check [AtomGit Releases](https://atomgit.com/agione-ai/agione-jiuwen/releases) for a compatible **system extension ZIP** that supports English and Simplified Chinese. If you see only the legacy `1.1.2` sidebar package, ask the maintainer for the new system extension. Do not upload the legacy package or a source archive.
 
-## Install the Sidebar App
+## Install and Open the System Extension
 
-1. Quit WorkSwarm from the Windows system tray. Do not just close its window.
-2. Press `Win + R` and open `%USERPROFILE%\.jiuwenswarm\application_plugins`. If you use a custom data directory, use that location. Create `application_plugins` under the data directory if it does not exist.
-3. Extract the ZIP and copy the entire `agione-workspace` folder into `application_plugins`. The default manifest path is `%USERPROFILE%\.jiuwenswarm\application_plugins\agione-workspace\extension.yaml`. Do not add another folder level.
-4. Restart WorkSwarm and select **AGIOne** in the sidebar. Check for **AGIOne 站点** (AGIOne site) and **可用模型** (Available models).
+1. In WorkSwarm, open **Extensions** in the sidebar and choose **My Extensions → Create → Create from file**. Select the intact system extension ZIP and select **Confirm**. **Do not extract it or copy it to `application_plugins`.** If installation prompts about other enabled system extensions, cancel and check the impact before proceeding.
 
-> Before upgrading, move the old `agione-workspace` folder outside `application_plugins` as a backup. Do not leave both versions in the scan folder. An upgrade can reuse the site and credentials saved for the current Windows user.
+   ![Create from file dialog with a control for selecting the system extension ZIP](./images/workswarm-upload-package.png)
+2. Under **My Extensions**, confirm that the AGIOne extension is enabled. Open **Settings → AGIOne Models and Quotas** instead of the legacy **AGIOne** item in the sidebar.
+3. Select **English** in the extension. To switch back, select **Switch to Simplified Chinese**. The extension remembers your choice separately from the WorkSwarm language.
+4. Select **Load local configuration**. Load it again after switching languages; you do not need to re-enter saved keys. Loading does not contact AGIOne or reveal the keys.
+
+   ![AGIOne settings showing the language control and Load local configuration](./images/workswarm-settings-entry.png)
+
+> When upgrading from the sidebar app, you can quit WorkSwarm, move the old `agione-workspace` folder out of `application_plugins` as a backup, and reopen WorkSwarm to install the new extension. The legacy plugin folder does not contain the credential store. The same Windows user on the same computer can reuse the saved site and keys.
 
 ## Configure the Key and Retrieve Available Models
 
-1. Check the **AGIOne 站点** (AGIOne site) at the top of the page. If it did not issue your key, expand **切换站点** (Switch site), enter the trusted AGIOne HTTPS address, and select **切换到此站点** (Switch to this site). Sites do not share credentials.
-2. Under **可用模型** (Available models), expand **配置模型调用密钥** (Configure model API key). Enter the key and select **验证并保存模型密钥** (Verify and save model key). The catalog appears after verification. If a key is already configured, select **刷新模型** (Refresh models).
-3. Use **筛选名称或标识** (Filter by name or ID) to find a model. To check protocols, select the models, select **查公开协议** (Check public protocols), and read the **发布协议** (Published protocol) column. An unverified protocol does not mean the model is unavailable. Follow the model's API instructions in AGIOne.
+1. Check **Current AGIOne site**. If it did not issue your key, enter the trusted HTTPS address and select **Switch site**. Sites store credentials separately.
+2. Under **Model API key**, enter the key and select **Verify and save model API key**. If you see **Saved**, select **Look up available models**. Use **Replace model API key** only to change the key. Failed verification leaves the saved key unchanged.
+3. To narrow the list, enter a model name or ID and select **Look up available models**. The extension shows up to 12 matches. Select **Look up public protocol** on a model card to check that model. If system credentials are configured, you can also select **Look up with system credentials**. An unverified protocol does not mean the model is unavailable; check the model's API instructions in AGIOne.
+
+![Saved model key, lookup controls, and a sample model card](./images/workswarm-model-catalog.png)
 
 ## Check Quotas
 
-Below the catalog, select **查询模型密钥额度** (Check model key quota). The app queries with your saved model API key. Check **当前有效剩余** (Effective amount remaining), then see which limit applies and when it resets, if the platform provides that time. Quota is not current chat usage or an AGIOne bill.
+### Model Key Quota
 
-To view the member quota for a system key, expand **高级选项 → 个人消费额度** (Advanced options → Personal spending quota). Under **配置系统访问密钥（AK/SK）** (Configure system access credentials), enter the matching access key (AK) and signing key (SK) from the same site. Select **验证并保存系统密钥** (Verify and save system credentials), then **刷新额度** (Refresh quota) to view the quota and its period. These credentials do not replace the model API key. The app uses the SK to sign requests locally and never sends it to the platform.
+Select **Check model key quota**. Look for **Effective amount remaining**, then check which limit applies—the model key, member, or project—and the next reset time if provided. **Quota is separate from chat usage and billing.**
+
+![Sample effective amount remaining, limiting layer, and next reset](./images/workswarm-key-quota.png)
+
+### Personal Spending Quota
+
+Select **Show advanced options**. On first use, enter a matching access key (AK) and signing key (SK) from the same site, then select **Verify and save system credentials**. When saved, select **Check personal spending quota**. The result shows the member's quota period, amount used, and amount remaining, not the tenant balance. The signing key stays on your computer and is used only to sign requests.
+
+![Personal spending quota in Advanced options, with a sample period, amount used, and amount remaining](./images/workswarm-personal-quota.png)
 
 ## Verify the Results
 
-- **Installation**: The **AGIOne** sidebar item opens the app.
-- **Model catalog**: The app shows an updated catalog or reports no visible models for the key. An empty catalog does not mean installation failed.
-- **Quota**: The app confirms the update (**模型密钥额度已更新**) and shows the effective remaining amount and any quota details returned by the platform. If an earlier result remains visible, check the query status and data timestamp.
+- **Installation**: The AGIOne extension opens in Settings and shows **Load local configuration**.
+- **Model catalog**: Check the match count and model cards. If no models match, clear the filter and check the key’s model permissions.
+- **Model key quota**: The extension shows the effective amount remaining and the data timestamp. It also shows the next reset when the platform provides a reset schedule.
 
-These checks verify installation and queries only. They do not show that a model is enabled, has completed a conversation, or has passed a tool-call test.
+These checks do not add a model to WorkSwarm or verify inference. To use an AGIOne model in a conversation, configure it separately in WorkSwarm's own model settings.
 
 ## Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
-| **AGIOne** is missing from the sidebar | Confirm you use the Windows personal desktop edition, quit from the system tray before restarting, and placed `agione-workspace/extension.yaml` directly under the scan folder. If an application extension allowlist is enabled, it must include `AGIOne`. |
-| The app cannot connect locally | Open it from the WorkSwarm sidebar, not from the extracted web page. Check that you fully quit and restarted WorkSwarm. |
-| The catalog is empty or the key is rejected | Check the site, key type, and model permissions. Use a model API key, not a system access key. Do not rely on the key prefix. |
-| The catalog works, but quota lookup is unavailable | Catalog and quota are separate queries. Ask your site administrator if model key quota lookup is supported. An error or missing record does not mean the quota is zero. |
+| WorkSwarm rejects the package type | Check the WorkSwarm version and the release asset. Use a system extension ZIP, not a legacy sidebar app, ordinary plugin, or source archive. |
+| The AGIOne extension is missing in Settings | Check that it is installed and enabled in **My Extensions**. The old sidebar item does not indicate that the new version is installed. |
+| The key is rejected or lacks access | Check its site, type, expiration, and query permissions. System access credentials do not replace a model API key. |
+| The catalog works, but there is no quota result | The catalog and quota use different queries. Check the message for availability or permissions. An error or missing quota record does not mean the quota is zero. |
 
-To use an AGIOne model in a WorkSwarm conversation, configure and test it separately in WorkSwarm's model settings. The sidebar app does not change them.
-
-Source code and maintenance: [GitHub repository](https://github.com/agione-ai/agione-jiuwen). Do not share credentials in chats, screenshots, logs, or issue reports.
+[Source and maintenance](https://github.com/agione-ai/agione-jiuwen). Do not share keys in chats, screenshots, logs, or issue reports.

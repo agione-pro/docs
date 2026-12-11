@@ -33,4 +33,4 @@ Call AGIOne models from application orchestration and workflow platforms to comp
 | [New API](./new-api/) | Integrate AGIOne Doubao video generation models into New API |
 | [Open WebUI](./open-webui/) | Create model conversations with Open WebUI |
 | [OpenClaw](./openclaw/) | Integrate AGIOne with OpenClaw |
-| [WorkSwarm](./workswarm/) | View AGIOne models and quotas in the WorkSwarm left pane |
+| [WorkSwarm](./workswarm/) | Look up AGIOne models and quotas in WorkSwarm Settings with the system extension |
