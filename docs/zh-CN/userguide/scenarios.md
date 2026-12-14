@@ -15,6 +15,10 @@ next: true
 
 > 不确定角色时，先查看[角色对比总览](../product/role-comparison)，再使用下方的角色和子系统筛选。每个场景的“完成检查”用于确认任务是否真正完成。
 
+## 离线验证指引
+
+<a href="/downloads/agione-model-deployment-validation-guide-v2.html.txt" download="agione-model-deployment-validation-guide-v2.html">下载《AGIOne 模型部署与接入验证指引》（中英双语 HTML）</a>
+
 <ScenarioGuide />
 
 <style>

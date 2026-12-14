@@ -15,6 +15,10 @@ Scenario guides are organized around outcomes: what you want to accomplish. Choo
 
 > If you are unsure which role applies, start with the [Role Comparison](../product/role-comparison), then use the role and subsystem filters below. Use each scenario's completion checklist to confirm that the task is actually finished.
 
+## Offline Verification Guide
+
+<a href="/downloads/agione-model-deployment-validation-guide-v2.html.txt" download="agione-model-deployment-validation-guide-v2.html">Download the AGIOne Model Deployment and Integration Verification Guide (bilingual HTML)</a>
+
 <ScenarioGuide />
 
 <style>
