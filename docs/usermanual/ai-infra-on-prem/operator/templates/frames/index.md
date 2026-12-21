@@ -1,8 +1,8 @@
 # Frames
 
 ::: info Document Information
-Version: v2.2
-Updated: 2026-12-18
+Version: v2.3
+Updated: 2026-12-21
 :::
 
 ## Feature Overview
@@ -67,7 +67,7 @@ Below the header, the detail panel displays in order:
 | Area | Description |
 | --- | --- |
 | Port Exposure Policy: `Web access` | Provides a Web-based access entry. Access requests carry a time-limited security token, `wmtoken`. |
-| Port Exposure Policy: `API validation access` | Provides a native API endpoint. The `Authorization` request header must carry valid signature information. |
+| Port Exposure Policy: `API authentication access (recommended)` | Provides a native API endpoint. The `Authorization` request header must carry valid signature information. |
 | Port Exposure Policy: `Web/API compatible validation access` | The port does not enable authentication. Use it only in trusted networks or test scenarios. |
 | Port Exposure Policy: `Direct port forwarding` | The port does not enable authentication and is accessed through the cluster node IP and mapped port. It is suitable for internal debugging or specific network architectures. |
 | Port Tag: `OpenAI API Port` | Identifies an inference service compatible with the OpenAI API format. The system generates corresponding API call help documents. |
@@ -164,13 +164,13 @@ Batch-maintain framework definitions, export the current scope for audit or reco
 
 #### Applicable Scenarios
 
-Adjust the image, node commands, parameters, environment variables, or ports of an existing framework version.
+Adjust the image, optional startup commands, parameters, environment variables, or ports of an existing framework version.
 
 #### Steps
 
 1. Go to `On-Prem > Templates > Frames` and select the target version in the `Framework Versions` panel.
 2. Click `Edit` at the top right of the detail header, then verify the framework and version identifiers.
-3. Update the editable fields in the form, with special attention to the image, both node commands, and the access policy.
+3. Update the fields you need. Check the image, whether `Startup commands (optional)` uses `Use the image entrypoint`, and the port access policy.
 4. Before clicking `Save`, verify the impact on referenced templates and running instances.
 5. Return to the detail area and verify the updated fields and the `Updated:` time.
 

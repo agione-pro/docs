@@ -51,6 +51,8 @@ Use the list to locate an IDE and its details tabs to inspect configuration, man
 
 ![Online IDE list](./images/online-ide-list.png)
 
+The figure shows the empty `Single Node` tab. Use `Create IDE` in the upper right to start creating an online IDE.
+
 The list groups IDEs into `Single Node` and `Cluster` tabs by deployment form, filters them by region and status, and searches them by task name. Each card shows the image, resource specification, CPU, memory, and service entry status of one IDE. Clicking a card name opens the details page with the Basic Info, Open Ports, Storage Mounts, Logs, Monitoring, and Console tabs.
 
 #### Page Areas

@@ -1,8 +1,8 @@
 # Usage Limits
 
 ::: info Document Information
-Version: v2.2
-Updated: 2026-12-18
+Version: v2.3
+Updated: 2026-12-21
 :::
 
 ## Feature Overview
@@ -86,7 +86,7 @@ Use this when the default CPU, memory, and accelerator boundaries for tenants wi
 
 1. Reopen the `Default Resource Limits` tab of the `Resource Limits` dialog and check the amount, unit, and `Unlimited` state of every row.
 2. Expand the `Resource Limits` tab of the target tenant row and check the `Resource Limits` values and progress bars of the `General Resource Items` and `Accelerator` groups.
-3. Return to the list and check the three resource cards and `3 available` of that row. Use the read-back result of reopening the dialog as the reference.
+3. Return to the list and check the `CPU`, `Memory`, and `Accelerator` cards in that row. Use the values shown when you reopen the dialog as the reference.
 
 #### Notes
 
@@ -118,7 +118,7 @@ Use this when one or several specific tenants need resource limits that deviate 
 #### Result Validation
 
 1. Expand the `Resource Limits` tab of that tenant row and check whether `Resource` and `Resource Limits` in the `General Resource Items` and `Accelerator` groups equal the values just submitted.
-2. Return to the list and check whether the three resource cards and `3 available` of that row reflect the new limits.
+2. Return to the list and check whether the `CPU`, `Memory`, and `Accelerator` cards in that row reflect the new limits.
 3. Reopen the `Allocate Resource Limits` tab and confirm that `Select Tenant` still points to the target tenants and that every row reads back correctly.
 
 #### Notes
@@ -139,7 +139,9 @@ Use this when checking a tenant's `Customer Available Balance`, `Last Month Spen
 1. Go to `On-Prem > Quotas & Metering > Usage Limits`, select the target tenant under `All Tenants`, and click `Search`.
 2. Review the summary block under `Customer credits` (`Customer Available Balance`, `Last Month Spend`, `Current Month Spend`) in the main table.
 3. Click the row expand icon and switch to the `credits` tab.
-4. Check `Account Opened` and spend counters; if an approved adjustment is required, click **"Adjust"** and complete the modal confirmation.
+4. Check `Account Opened` and the spend figures. For an approved adjustment, click **Adjust** to open `Adjust Customer credits`.
+5. Verify `Tenant Name` and `Tenant ID`. Under `Adjustment Mode`, select `Increase` or `Decrease`. Enter the `Adjustment Amount` in credits and add a `Note` if needed.
+6. Click `Confirm` only after checking the tenant, direction, and amount against the approval. Click `Cancel` to close without submitting.
 
 #### Result Validation
 
@@ -148,7 +150,7 @@ Use this when checking a tenant's `Customer Available Balance`, `Last Month Spen
 
 #### Notes
 
-- Clicking `Adjust` alters the tenant's spendable credit balance for metered workloads; verify internal approval before submitting.
+- Submitting the adjustment affects the tenant's spendable credit balance for metered workloads. Obtain internal approval before submitting.
 - Cross-check granular charges under `Monthly Metering > Usage Details`.
 
 ## Parameter Quick Reference
