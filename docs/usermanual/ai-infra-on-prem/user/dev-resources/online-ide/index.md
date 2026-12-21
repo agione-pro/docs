@@ -9,7 +9,7 @@ Updated: 2026-11-16
 
 | Item | Content |
 | --- | --- |
-| Applicable Role | Model Provider |
+| Applicable Role | Model Provider / End User |
 | Navigation Path | On-Prem > Dev Resources > Online IDE |
 | Page Route | `/powerone/dev-training/dev-ide` |
 | Managed Object | Online IDE instances and their runtime configuration |
@@ -51,13 +51,13 @@ Use the list to locate an IDE and its details tabs to inspect configuration, man
 
 ![Online IDE list](./images/online-ide-list.png)
 
-The list groups IDEs into tabs by deployment form and status, filters them by region and status, and searches them by task name. Each card shows the image, resource specification, CPU, memory, and service entry status of one IDE. Clicking a card name opens the details page with the Basic Info, Open Ports, Storage Mounts, Logs, Monitoring, and Console tabs.
+The list groups IDEs into `Single Node` and `Cluster` tabs by deployment form, filters them by region and status, and searches them by task name. Each card shows the image, resource specification, CPU, memory, and service entry status of one IDE. Clicking a card name opens the details page with the Basic Info, Open Ports, Storage Mounts, Logs, Monitoring, and Console tabs.
 
 #### Page Areas
 
 | Field/Area | Description |
 | --- | --- |
-| Tabs | Switch between single-node running, single-node stopped, and cluster IDEs, with counts. |
+| Tabs | Switch between `Single Node` and `Cluster` IDEs, with counts. |
 | Filter Area | Filters by region and status and searches by task name. |
 | Create IDE | Opens the deployment type page of the creation flow. |
 | Card Summary | Shows image, resource specification, CPU, memory, and service entry status of one IDE. |

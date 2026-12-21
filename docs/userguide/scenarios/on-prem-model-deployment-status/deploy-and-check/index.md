@@ -33,7 +33,7 @@ NPU means neural processing unit. A resource specification describes the request
 
 ![Example model-instance card and service entry](./images/instances-list.png)
 
-The example card is marked **Health check passed** and shows the model, framework, CPU/memory, one NVIDIA V100, and service-port information. It is not proof of a successful target NPU deployment. Verify the actual accelerator model, card count, events, and call result for the instance created for this task.
+The example card in the Instances list shows the model, image, CPU/memory, one NVIDIA V100, and service-port information. It is not proof of a successful target NPU deployment. Verify the actual accelerator model, card count, events, and call result for the instance created for this task.
 
 ## Status Guide
 
@@ -59,7 +59,7 @@ Check the results below; resolve failed items using the troubleshooting section 
 | Check | Pass Criteria |
 | --- | --- |
 | 1 | The instance is running. |
-| 2 | Device monitoring shows the requested cards assigned to the workload. |
+| 2 | Verify under **Clusters > Nodes > Node Accelerators** and **Resource Monitoring > Object monitoring** that the requested cards are assigned to the workload. |
 | 3 | A minimal service request succeeds. |
 
 ## Troubleshooting

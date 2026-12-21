@@ -26,7 +26,7 @@ Create the region and availability zone for a local cluster so that clusters, sp
 
 ![Review regions and availability zones](./images/regions-zones-regions-zones.png)
 
-2. Select **Add Region** to open the seven-step creation wizard: region details, availability zone, cluster connection, user-service connectivity, accelerators, specifications/metrics, and initial cluster settings. In step 1, enter the region ID, visibility policy, and localized names, bind the required image component and optional object storage. Review step 1 and select **Create region and continue setup** to enter step 2. Complete each step before continuing; region attributes alone do not complete onboarding.
+2. Select **Add Region** to open the six-step creation wizard (`01 Fill Region Info`, `02 Create Availability Zone`, `03 Connect Compute Cluster`, `04 Configure Acceleration Resources`, `05 Initialize Cluster Configuration`, `06 Complete & Next Steps`). In step 1, enter the region ID, visibility policy, and localized names, bind the required image component and optional object storage. Review step 1 and select **Create region and continue setup** to enter step 2. Complete each step before continuing; region attributes alone do not complete onboarding.
 
 ![Create a region](./images/regions-zones-add-region.png)
 

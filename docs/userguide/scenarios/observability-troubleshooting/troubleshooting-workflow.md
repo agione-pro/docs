@@ -34,8 +34,8 @@ This scenario helps operators, providers, and callers decide whether a problem b
 | Model API call fails or response is abnormal | My Calls or Customer Call Logs | [Call Logs](../../../usermanual/model-services/user/my-calls/call-logs/), [Customer Call Logs](../../../usermanual/model-services/user/provider-calls/call-logs/) |
 | Success rate, latency, or token use is abnormal | My Calls > Overview / Customer Calls > Overview | [My Call Overview](../../../usermanual/model-services/user/my-calls/overview/), [Customer Overview](../../../usermanual/model-services/user/provider-calls/overview/) |
 | Cloud deployment fails or is unreachable | Deployment details, events, and monitoring | [My Deployments](../../../usermanual/ai-infra-on-cloud/user/model-services/my-deployments/) |
-| On-Prem job is pending or failed | Job monitoring, instance events, and logs | [Job Monitoring](../../../usermanual/ai-infra-on-prem/operator/monitoring/jobs/), [Instances](../../../usermanual/ai-infra-on-prem/user/model-deployment/instances/) |
-| Node or accelerator is abnormal | Node Statistics and Device Monitoring | [Node Statistics](../../../usermanual/ai-infra-on-prem/operator/monitoring/nodes/), [Device Monitoring](../../../usermanual/ai-infra-on-prem/operator/monitoring/devices/) |
+| On-Prem job is pending or failed | Resource Monitoring, Alert Events, and instance logs | [Resource Monitoring](../../../usermanual/ai-infra-on-prem/operator/monitoring/resource/), [Alert Events](../../../usermanual/ai-infra-on-prem/operator/monitoring/events/), [Instances](../../../usermanual/ai-infra-on-prem/user/model-deployment/instances/) |
+| Node or accelerator is abnormal | Object Monitoring and Device metrics | [Resource Monitoring](../../../usermanual/ai-infra-on-prem/operator/monitoring/resource/) |
 | Quota, usage, or amount is abnormal | Quota, metering details, and model usage | [On-Prem Metering & Monitoring](../on-prem-resource-metering-monitoring/), [Model Usage & Earnings](../model-usage-revenue/) |
 
 ## General Sequence
@@ -47,7 +47,7 @@ This scenario helps operators, providers, and callers decide whether a problem b
 5. For resource issues, compare job state, node capacity, and device health.
 6. For usage issues, validate runtime records before metering details and period summaries.
 
-Start with the current cards for the selected region in [On-Prem Monitoring Overview](../../../usermanual/ai-infra-on-prem/operator/monitoring/overview/), then open specialized monitoring. Node Statistics has no time-range control: record the observation time and align region, cluster, and object instead. Apply a common time range only on log or trend pages that actually provide that filter. A current snapshot is not a historical result for the incident time.
+Start with the `Overview` view in [On-Prem Resource Monitoring](../../../usermanual/ai-infra-on-prem/operator/monitoring/resource/) to inspect regional allocation rates and cluster pressure rankings, then switch to `Object monitoring` for cluster/node capacity and `Device metrics` alongside [Alert Events](../../../usermanual/ai-infra-on-prem/operator/monitoring/events/). Apply a common time range only on logs, event calendars, or trend views that actually provide that filter; a current snapshot is not a historical result for the incident time.
 
 ![Read the current regional monitoring overview](./images/overview-monitoring-overview.png)
 

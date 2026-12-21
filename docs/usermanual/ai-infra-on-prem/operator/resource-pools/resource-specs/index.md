@@ -1,8 +1,8 @@
 # Resource Specs
 
 ::: info Document Information
-Version: v2.1
-Updated: 2026-11-16
+Version: v2.2
+Updated: 2026-12-18
 :::
 
 ## Feature Overview
@@ -49,7 +49,7 @@ Use this page to maintain specification IDs and their resource configuration ent
 
 ![Resource Specs](./images/manual-resource-specs.png)
 
-The list groups specifications by specification metric, and each group header shows the metric name together with the number of specifications it contains. Each row contains `Specification ID`, `Resource Configuration`, `Pricing (credits)`, `Status`, and `Actions`, and the summary line above the list shows how many of them are unpriced, for example `1 unpriced / 3 specifications`. CPU, memory, and accelerator entries appear as chips inside the `Resource Configuration` column, and the `Actual Price` and `Guidance Price` lines share the `Pricing (credits)` column as two lines. Type a specification ID or a metric name in the search box, then use the search and reset icon buttons on its right. The page header carries `Assisted pricing`, `Adjust prices`, and an icon-only import and export entry, and each row's `Actions` menu lists `Edit`, `Clone`, and `Disable`.
+The list groups specifications by specification metric, and each group header shows the metric name together with the number of specifications it contains. Each row contains `Specification ID`, `Resource Configuration`, `Pricing (credits)`, `Status`, and `Actions`, and the summary line above the list shows how many of them are unpriced, for example `1 unpriced / 3 specifications`. CPU, memory, and accelerator entries appear as chips inside the `Resource Configuration` column, and the `Actual Price` and `Guidance Price` lines share the `Pricing (credits)` column as two lines. Type a specification ID or a metric name in the search box, then use the search and reset icon buttons on its right. The page header carries `Adjust prices` and an `Import / Export` entry, and each row's `Actions` menu lists `Edit`, `Clone`, and `Disable`.
 
 ## Main Operations
 
@@ -112,7 +112,7 @@ The following figure shows the `Add New Specification` dialog before an accelera
 
 #### Notes
 
-- The dialog has no pricing fields. A specification price comes from the metric target prices multiplied by the configured quantities, so maintain it through `Assisted pricing` or `Adjust prices`.
+- The dialog has no pricing fields. After creating a specification, maintain its actual price through `Adjust prices` on the page header (unpriced specifications are not shown to users).
 - An accelerator can be selected only after its metric exists and is enabled in the `Specification Metrics` panel.
 - Editing an existing specification is a separate entry: choose `Edit` in the `Actions` menu of the row, or choose `Clone` to derive a new specification from it.
 
@@ -195,33 +195,6 @@ The following figure shows the `Actions` menu of a specification row, with `Edit
 - Disabling a specification changes what users can select when they create online IDEs, runtime instances, training jobs, or model services. Confirm the business window first.
 - If the tier only needs a different resource combination, edit the specification instead of disabling it.
 
-### Set Metric Target Pricing
-
-`Assisted pricing` sets the unit price of a **specification metric** in credits per hour, not the total price of one specification. The price of a specification is derived from metric prices multiplied by the configured quantities.
-
-#### Applicable Scenarios
-
-Use `Assisted pricing` when you need to move the pricing baseline of a resource type, or when a newly added metric still has no target unit price.
-
-#### Steps
-
-1. Go to `On-Prem > Resource Pools > Resource Specs` and click **"Assisted pricing"** on the page header to open the `Set metric target pricing` dialog.
-2. The dialog lists every metric with the columns `Metric type`, `Unit`, and `credits/hour`, and provides a `Search metric type` box with its own **"Preview"** action on the right.
-3. Edit the target unit price row by row (values take three decimals, such as `1.000`), then click **"Preview"** in the dialog footer to review the impact, or **"Cancel"** to discard it; the footer offers only these two actions.
-
-The following figure shows the `Set metric target pricing` dialog with the metric list and the `Preview` action in its footer.
-
-![Set Metric Target Pricing](./images/metric-target-pricing.png)
-
-#### Result Validation
-
-- The `credits/hour` value of the metric shows the new target price once the page applies the change; the entry that applies it follows the live page.
-- Specifications that use the metric show the recalculated price in the `Pricing (credits)` column.
-
-#### Notes
-
-- A metric price change propagates to every specification that uses the metric. Confirm the affected specifications before you apply the change.
-
 ### Adjust Specification Prices
 
 `Adjust prices` is an **inline editing mode inside the list, not a dialog**. Changes take effect only after you click **"Save"**.
@@ -282,7 +255,6 @@ These fields come from query or filter controls described on this page. An em da
 | Field Name | Required | Field Type | Example | Description |
 | --- | --- | --- | --- | --- |
 | Specification ID / metric name (list search) | — | — | — | Searches the specification list by specification ID or metric name, using the search and reset icons. |
-| Search metric type (price adjustment) | — | — | — | Filters metrics inside the price-adjustment dialog; this is not the specification-list search. |
 
 
 | Field Name | Required | Field Type | Example | Description |
@@ -303,7 +275,7 @@ These fields come from query or filter controls described on this page. An em da
 - Oversized specifications may increase queue time; undersized specifications may cause insufficient resources after task startup.
 - Incorrect specification metrics, k8s-key, or selector-key may make the specification unavailable or cause scheduling failures.
 - `Clone` carries over the source specification's `Configuration` rows, including their metrics and quantities; the new record needs its own `Specification ID`, and its price and status must be re-checked before the tier is opened to users.
-- `Confirm` (the specification-metric, Add New Specification, Edit Specification, and Clone dialogs) and `Save` (Adjust prices editing mode) are high-risk final actions; `Disable` writes as soon as its own confirmation is accepted, and `Set metric target pricing` exposes only `Preview` and `Cancel` in its footer.
+- `Confirm` (the specification-metric, Add New Specification, Edit Specification, and Clone dialogs) and `Save` (Adjust prices editing mode) are high-risk final actions; `Disable` writes as soon as its own confirmation is accepted.
 - Do not record real cluster IDs, resource pool IDs, node labels, internal resource key mappings, tenant information, accounts, keys, tokens, or internal test parameters.
 
 ### Configuration Rules and Impact
@@ -420,7 +392,7 @@ The current page is normal, but a downstream page cannot select or associate the
 - Once opened to users, resource specifications directly affect creation choices for model instances, online IDEs, runtime instances, and training jobs.
 - Before modifying specification ID, resource quantity, or enabled/disabled status, confirm associated clusters, templates, tenant quotas, and running instances.
 - Large specifications may increase queue time, while small specifications may cause insufficient resources after task startup. Calibrate with monitoring and failure cases.
-- `Confirm` (the specification-metric, Add New Specification, Edit Specification, and Clone dialogs) and `Save` (Adjust prices editing mode) are high-risk final actions; `Disable` writes as soon as its own confirmation is accepted, and `Set metric target pricing` exposes only `Preview` and `Cancel` in its footer. Confirm the scope and impact before executing one.
+- `Confirm` (the specification-metric, Add New Specification, Edit Specification, and Clone dialogs) and `Save` (Adjust prices editing mode) are high-risk final actions; `Disable` writes as soon as its own confirmation is accepted. Confirm the scope and impact before executing one.
 - Do not record real cluster IDs, resource pool IDs, node labels, internal resource key mappings, tenant information, accounts, keys, tokens, or internal test parameters.
 
 ## Next Steps

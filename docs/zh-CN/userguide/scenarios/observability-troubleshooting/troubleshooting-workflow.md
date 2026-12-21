@@ -34,8 +34,8 @@ next: true
 | 模型 API 调用失败或响应异常 | 我的调用 / 客户调用日志 | [调用日志](../../../usermanual/model-services/user/my-calls/call-logs/)、[客户调用日志](../../../usermanual/model-services/user/provider-calls/call-logs/) |
 | 调用成功率、时延或 Token 异常 | 我的调用 > 概览 / 客户调用 > 概览 | [我的调用概览](../../../usermanual/model-services/user/my-calls/overview/)、[客户调用概览](../../../usermanual/model-services/user/provider-calls/overview/) |
 | 云上部署失败或不可访问 | 我的部署详情、事件和监控 | [我的部署](../../../usermanual/ai-infra-on-cloud/user/model-services/my-deployments/) |
-| 异构卡纳管作业排队或失败 | 作业监控、实例事件和日志 | [作业监控](../../../usermanual/ai-infra-on-prem/operator/monitoring/jobs/)、[模型实例](../../../usermanual/ai-infra-on-prem/user/model-deployment/instances/) |
-| 节点或加速卡异常 | 节点统计、设备监控 | [节点统计](../../../usermanual/ai-infra-on-prem/operator/monitoring/nodes/)、[设备监控](../../../usermanual/ai-infra-on-prem/operator/monitoring/devices/) |
+| 异构卡纳管作业排队或失败 | 资源监控、告警事件与实例日志 | [资源监控](../../../usermanual/ai-infra-on-prem/operator/monitoring/resource/)、[告警事件](../../../usermanual/ai-infra-on-prem/operator/monitoring/events/)、[模型实例](../../../usermanual/ai-infra-on-prem/user/model-deployment/instances/) |
+| 节点或加速卡异常 | 对象监控与设备指标 | [资源监控](../../../usermanual/ai-infra-on-prem/operator/monitoring/resource/) |
 | 配额、用量或金额异常 | 配额、计量明细和模型用量 | [异构卡纳管：资源计量与监控](../on-prem-resource-metering-monitoring/)、[模型的消费与收益](../model-usage-revenue/) |
 
 ## 通用排查顺序
@@ -47,7 +47,7 @@ next: true
 5. 对资源问题同时核对作业状态、节点容量和设备健康。
 6. 对用量问题先核对真实运行记录，再核对计量明细和账期汇总。
 
-判断故障层级时，从[On-Prem 统计概览](../../../usermanual/ai-infra-on-prem/operator/monitoring/overview/)读取所选地域的当前卡片，再进入专项监控。节点统计没有时间范围控件，记录观察时点，并统一地域、集群和对象；只有实际提供时间筛选的日志或趋势页面才设置相同时间范围，不能把当前快照当作故障发生时的历史结果。
+判断故障层级时，从[On-Prem 资源监控](../../../usermanual/ai-infra-on-prem/operator/monitoring/resource/)的 `资源总览` 视图读取所选地域的资源分配率与集群压力排行，再切换到 `对象监控` 钻取目标集群、节点容量与 `设备指标`，并结合 [告警事件](../../../usermanual/ai-infra-on-prem/operator/monitoring/events/) 定位异常发生时段；只有实际提供时间筛选的日志、事件日历或趋势页面才设置相同时间范围，不能把当前快照当作故障发生时的历史结果。
 
 ![读取地域当前监控概览](./images/overview-monitoring-overview.png)
 

@@ -1,8 +1,8 @@
 # Clusters
 
 ::: info Document Information
-Version: v2.1
-Updated: 2026-11-16
+Version: v2.2
+Updated: 2026-12-18
 :::
 
 ## Feature Overview
@@ -64,7 +64,7 @@ Use this page to manage Kubernetes clusters, regions, availability zones, nodes,
 
 ![Clusters](./images/manual-clusters.png)
 
-The Clusters page uses a two-pane layout: the left **Cluster Index** lists clusters as cards, and the right pane shows the selected cluster's details through top tabs. The upper-right corner provides the **Initial Configuration** and **Register Cluster** entries. This chapter does not document the **Initial Configuration** entry; follow what the page displays for its items and flow.
+The Clusters page uses a two-pane layout: the left **Cluster Index** lists clusters as cards, and the right pane shows the selected cluster's details through top tabs. The upper-right corner provides the **Cluster Link Test** (`/powerone/resourcepool/cluster/link-test`) and **Register Cluster** entries.
 
 #### Cluster List (Cluster Index)
 
@@ -75,11 +75,11 @@ The Clusters page uses a two-pane layout: the left **Cluster Index** lists clust
 | Cluster index collapse | The **Cluster Index** panel can be collapsed/expanded to give the detail pane more space. |
 | Cluster card | Displays cluster name, status (for example `Available`), region/availability zone, node count, and CPU / AI Accelerator / Memory / Disk usage with reserved percentage. |
 | Detail header operations | The selected cluster's detail header provides an **Edit** button and an **Available** toggle switch; cluster-level enable/disable is done through this switch. |
-| Detail tabs | The detail pane switches between top tabs **Overview**, **Nodes**, **Jobs**, and **Configuration (Specs · Storage)**. |
+| Detail tabs | The detail pane switches between top tabs **Overview**, **Nodes**, **Jobs**, and **Configuration (Specs N · Storage N)**. |
 
 #### Cluster Details
 
-Cluster details are shown in the right pane through top tabs. **Overview** shows resource rings (CPU, AI Accelerator, Memory, Disk) and a **Basic Information** section (Cluster CIDR, Service CIDR, User Service External Access Endpoint, User Service Allocatable Cluster Port Range, Monitoring Port, User Service Forward Proxy Address, Blocked Container CIDRs, Supported Architecture, RDMA Support). **Configuration** contains sub-tabs **Associated Specifications**, **Model Repository**, **Shared Storage**, and **Cluster Schedulable Resource Limits**. Use this area first when troubleshooting cluster status, resource capacity, specification availability, or storage mounting.
+Cluster details are shown in the right pane through top tabs. **Overview** shows **Adapted Accelerators** cards (vendor, model, VRAM, CC, specification metric, and per-precision compute), resource rings (CPU, AI Accelerator, Memory, Disk), and a **Basic Information** section (Cluster CIDR, Service CIDR, User Service External Access Endpoint, User Service Allocatable Cluster Port Range, Monitoring Port, User Service Forward Proxy Address, Blocked Container CIDRs, Supported Architecture, RDMA Support). **Configuration** contains sub-tabs **Associated Specifications**, **Model Repository**, **Shared Storage**, and **Cluster Schedulable Resource Limits**. Use this area first when troubleshooting cluster status, resource capacity, specification availability, or storage mounting.
 
 #### Cluster Nodes
 
@@ -137,6 +137,26 @@ The wizard's first three steps are shown below; Step 4 (Region, Zone & Cluster I
 - Registration writes a real cluster into platform scheduling; before the final **Submit**, re-check the region and availability zone, the cluster and service CIDRs, and the user-service port range, because those values also drive user-service access and scheduling.
 - kubeconfig content, certificates, and keys are credentials — keep them out of documents, screenshots, and tickets, and redact any value copied from the page.
 - A zone created inside Step 4 is maintained on the Regions & Zones page afterwards; if the card, the detail tabs, or the node list do not appear as expected, check the cluster state and the Operator permission before concluding the registration failed.
+
+### Cluster Link Test
+
+#### Applicable Scenarios
+
+Use **Cluster Link Test** (`/powerone/resourcepool/cluster/link-test`) in the upper-right header after registering a cluster or changing network access settings to check end-to-end connectivity across the user-service initiator, Nginx entry, and proxy return path.
+
+#### Steps
+
+1. Go to `On-Prem > Resource Pools > Clusters` and click **Cluster Link Test** in the upper-right corner.
+2. Inspect the topology nodes (`KUBEM User-service route initiator`, `NGINX JPY.CONF User-service entry`, `KUBEM Proxy return target`, `NGINX JPY.CONF` cluster proxy egress).
+3. Click **Test full-chain connectivity** and review the returned connectivity status and any missing-item prompts.
+
+#### Result Validation
+
+- Nodes leave the `Not tested` state and display connectivity results or missing-item indicators matching the live configuration.
+
+#### Notes
+
+- Cluster Link Test checks control-plane-to-proxy connectivity only; validate deployed service ports separately on target instances.
 
 ### Edit Cluster
 
@@ -326,11 +346,11 @@ The **Cluster Resources** dimension sets per-resource ratios across the cluster.
 
 ![Cluster Resources dimension: per-resource schedulable ratio fields for CPU, Memory, AI Accelerator, and Ephemeral Storage (each 100%)](./images/cluster-limits-cluster-resources.png)
 
-The **Node Overall** dimension sets an overall schedulable ratio for each node; node addresses and identifiers are redacted.
+The **Node Overall** dimension sets an overall schedulable ratio for each node; node addresses and identifiers are anonymized in the illustration.
 
 ![Node Overall dimension: one row per node with an overall schedulable ratio field (100%); node IP addresses and node IDs are Gaussian-blurred](./images/cluster-limits-node-overall.png)
 
-The **Node Resources** dimension sets per-node, per-resource ratios; node addresses and identifiers are redacted.
+The **Node Resources** dimension sets per-node, per-resource ratios; node addresses and identifiers are anonymized in the illustration.
 
 ![Node Resources dimension: for each node, per-resource schedulable ratio fields for CPU, Memory, AI Accelerator, and Ephemeral Storage (each 100%); node IP addresses and node IDs are Gaussian-blurred](./images/cluster-limits-node-resources.png)
 

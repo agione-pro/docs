@@ -69,6 +69,7 @@ Locate a bucket by name and read its current overview.
 #### Notes
 
 - The screenshot establishes the search box and region selector as entrypoints, not a completed search or region switch.
+- When tenant credits are insufficient, a bucket may enter a pending-cleanup retention period (`待清理`): metering stops, read/write access is disabled, and the file list cannot be viewed until balance is restored.
 - Mounts or connections, creation time, events and anomaly troubleshooting do not appear in the captured views, so this page does not describe those operations.
 
 ### Add Bucket

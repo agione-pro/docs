@@ -9,9 +9,9 @@ Updated: 2026-11-16
 
 | Item | Content |
 | --- | --- |
-| Applicable Role | Model Provider |
+| Applicable Role | Model Provider / End User |
 | Navigation Path | On-Prem > Extensions > Images |
-| Page Route | `/powerone/expand-service/image-service` |
+| Page Route | `/powerone/expand-service/image-service/custom` |
 | Managed Object | Image groups, the repositories they contain, image tags, and the private-image upload guide |
 
 The `Applicable Role` and `Page Route` values above do not appear in any of the 5 screens of this batch, so this document does not describe them as on-screen items. the screens carry no breadcrumb bar, so this document makes no claim about its on-screen segment form.

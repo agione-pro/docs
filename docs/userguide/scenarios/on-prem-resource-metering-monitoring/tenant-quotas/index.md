@@ -4,7 +4,7 @@
 
 The tenant can request approved NPU plans without exceeding its authorized limit in the actual resource pool.
 
-Resource limits cap quantities, while specification quota is available usage time. Setting a card limit does not reserve that many physical cards.
+Resource limits cap tenant resource quantities (CPU, memory, accelerator), while customer credits govern pay-as-you-go metering and settlement. Setting a card limit does not reserve that many physical cards.
 
 An operator authorized to maintain tenant limits performs this page’s changes. Users verify their own available scope; this workflow does not authorize changes to other tenants or platform defaults.
 
@@ -25,11 +25,11 @@ An operator authorized to maintain tenant limits performs this page’s changes.
 
 ## Steps
 
-1. Open **Usage Limits**, select the region and target tenant with the tenant selector, and select **Search**. Expand the tenant row to read resource limits and specification quota.
-2. Select the page-header **Resource Limits** button and switch to **Allocate Resource Limits**. Verify the target in **Select Tenant** again; do not accidentally modify **Default Resource Limits**, which affects other tenants.
-3. In **Accelerator**, select the matching category and enter the approved **Allocate resource** amount in **AI card(s)**. A four-card workload also requires a matching specification and schedulable capacity, not quota alone.
+1. Open **Usage Limits**, select the target tenant, and select **Search**. Expand the tenant row to inspect the `Resource Limits` and `credits` tabs for current limits, available balance, and monthly spend.
+2. Select the page-header **Resource Limits** button and switch to **Allocate Resource Limits**. Verify the target in **Select Tenant** again; do not accidentally modify **Default Resource Limits**, which affects tenants without individual settings.
+3. In **Accelerator**, select the matching category and enter the approved **Allocate resource** amount in **AI card(s)** (or match the corresponding metric key if configured per specification metric). A four-card workload also requires a matching specification and schedulable capacity, not quota alone.
 4. Select **Confirm**, expand the tenant row to read back the result, and check used resources with an approved test workload.
-5. **Spec Quota** is measured in **Hours**, not card count. For changes, distinguish **Default Spec Quota**, **Overwrite Initialization Quota**, and **Adjust Spec Quota** as documented. Overwrite initialization removes unlisted quotas and is not a normal append operation.
+5. For tenants billed via credits, open the expanded **credits** tab to review **Customer Available Balance**, **Last Month Spend**, and **Current Month Spend**; after internal approval, click **Adjust** to submit credit changes.
 
 ![Tenant resource limits](./images/usage-limits-usage-limits.png)
 
@@ -50,7 +50,7 @@ Check the results below; resolve failed items using the troubleshooting section 
 | --- | --- |
 | 1 | Tenant quota is updated. |
 | 2 | Authorized NPU flavors are selectable. |
-| 3 | Resource limits and specification hours have been read back, and the test workload’s actual state and feedback have been checked. |
+| 3 | Read-back results of `Resource Limits` and `credits` have been recorded, and the test workload’s actual state and feedback have been checked. |
 
 ## Troubleshooting
 

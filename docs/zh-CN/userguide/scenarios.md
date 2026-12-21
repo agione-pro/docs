@@ -17,7 +17,7 @@ next: true
 
 ## 离线验证指引
 
-<a href="/downloads/agione-model-deployment-validation-guide-v2.html.txt" download="agione-model-deployment-validation-guide-v2.html">下载《AGIOne 模型部署与接入验证指引》（中英双语 HTML）</a>
+<a href="/downloads/agione-model-deployment-validation-guide-v3.html.txt" download="agione-model-deployment-validation-guide-v3.html">下载《AGIOne 模型部署与接入验证指引》（中英双语 HTML）</a>
 
 <ScenarioGuide />
 

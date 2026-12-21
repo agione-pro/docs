@@ -111,14 +111,14 @@ On-Prem and On-Cloud use different asset structures for local-compute and cloud-
 
 | Deployment Scope | Components | User Manual |
 |---|---|---|
-| **On-Prem** | Model configurations, VRAM estimation, framework configurations, and inference templates | [Model Configurations](../../usermanual/ai-infra-on-prem/operator/templates/models/) / [VRAM Estimation](../../usermanual/ai-infra-on-prem/operator/templates/vram-config/) / [Framework Configurations](../../usermanual/ai-infra-on-prem/operator/templates/frames/) / [Inference Templates](../../usermanual/ai-infra-on-prem/operator/templates/inference-templates/) |
+| **On-Prem** | Model configurations, framework configurations, and VRAM factor configurations | [Model Configurations](../../usermanual/ai-infra-on-prem/operator/templates/models/) / [Framework Configurations](../../usermanual/ai-infra-on-prem/operator/templates/frames/) / [VRAM Factor Configuration](../../usermanual/ai-infra-on-prem/operator/templates/vram-config/) |
 | **On-Cloud** | Runtime images, inference frameworks, and the model catalog; model records further connect metadata models, cloud deployment points, cloud models, compute solutions, and output configurations | [Runtime Images](../../usermanual/ai-infra-on-cloud/operator/deploy-assets/runtime-images/) / [Inference Frameworks](../../usermanual/ai-infra-on-cloud/operator/deploy-assets/frameworks/) / [Model Catalog](../../usermanual/ai-infra-on-cloud/operator/deploy-assets/models/) |
 
 ### 2.1 AI Infra On-Prem
 
 #### 2.1.1 Capability Overview
 
-AGIOne uses model configurations, VRAM estimation, framework configurations, and inference templates to preserve reusable local-deployment parameters. Template availability depends on the operator's configuration and validation of the target model, compute specification, image, and inference engine.
+AGIOne uses model configurations, framework configurations, and VRAM estimation rules to preserve reusable local-deployment parameters. After a user selects a model in Deployment Templates, the platform matches deployable plans based on the operator's configuration and validation of the target model, compute specification, image, and inference engine.
 
 #### 2.1.2 Built-in Model Template Examples
 

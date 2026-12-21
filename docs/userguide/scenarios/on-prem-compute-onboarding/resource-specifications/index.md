@@ -28,7 +28,7 @@ A resource specification is the resource bundle requested by a workload. k8s-key
 ![Verify specification metrics](./images/resource-specs-add-specification-metric.png)
 
 2. In **Resource Specifications**, create the card-count tiers required by the approved workload; all one-/two-/four-card plans are not mandatory.
-3. Use the round plus button at the end of the search row, enter the specification ID, and maintain CPU, memory, and accelerator rows with quantities and units in **Configuration**. Pricing is maintained through **Assisted pricing / Adjust prices**, not the create dialog. After creation, verify association in the cluster’s **Configuration > Associated Specifications**.
+3. Use the round plus button at the end of the search row, enter the specification ID, and maintain CPU, memory, and accelerator rows with quantities and units in **Configuration**. Pricing is maintained through **Adjust price**, not the create dialog. After creation, verify association in the cluster’s **Configuration > Associated Specifications**.
 
 ![Specification Metrics panel and Resource Specs table](./images/resource-specs-resource-specs.png)
 

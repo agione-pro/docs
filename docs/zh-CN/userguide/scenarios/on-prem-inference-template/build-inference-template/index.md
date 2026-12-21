@@ -17,28 +17,23 @@
 
 ## 功能入口
 
-- **角色**：运营管理员
-- **菜单**：On-Prem > 模板 > 推理模板
-- **路由**：`/powerone/fast-build-v2/inference-templates`
+- **角色**：运营管理员（准备模型、框架与显存配置）；用户侧（选择可部署模板）
+- **菜单**：On-Prem > 模板 > 模型配置 / 框架配置（页头含 `显存测算配置`）
+- **路由**：`/powerone/fast-build-v2/models`、`/powerone/fast-build-v2/frameworks`、`/powerone/fast-build-v2/vram-factor-forms`
 
 ## 操作步骤
 
-1. 进入[模型配置](../../../../usermanual/ai-infra-on-prem/operator/templates/models/)，确认模型名称、类型、存储位置和状态可用。
+1. 进入[模型配置](../../../../usermanual/ai-infra-on-prem/operator/templates/models/)，点击 **添加模型**（通过 **平台精选模型** 或 **自主构建专属模型** 录入），确认模型名称、类别、权重文件状态与关联集群可用。
 
 ![确认模型配置可供模板选择](./images/models-models.png)
 
-2. 进入[框架配置](../../../../usermanual/ai-infra-on-prem/operator/templates/frames/)，确认框架版本、运行镜像和目标 NPU 兼容。
-3. 进入[显存计算](../../../../usermanual/ai-infra-on-prem/operator/templates/vram-config/)，根据参数规模、精度和并行方式确认单卡及多卡显存需求。
+2. 进入[框架配置](../../../../usermanual/ai-infra-on-prem/operator/templates/frames/)，点击 `显存测算配置` 跳转至[显存测算配置](../../../../usermanual/ai-infra-on-prem/operator/templates/vram-config/)，核对 **框架量化配置**、**KV Cache 单 Token 显存** 以及针对 NPU 的 **加速卡特调示例** 与 **推理框架支持参数**。
 
 ![按模型精度和规模核对显存测算](./images/vram-config-vram-config.png)
 
-4. 回到 **On-Prem > 模板 > 推理模板**，点击 **创建推理模板**，选择 **模型** 和必填的 **模型版本**，再选择适配的 **框架版本**，核对模板名称后点击 **保存**。同一模型版本与框架版本组合不能重复创建。
-5. 打开模板详情，在 **模型版本切换** 与 **框架关联** 中定位刚创建的组合，核对 **关联框架信息** 的运行镜像、**模板扩展参数** 和 **绑定加速卡**，并检查关联显存计算因子表单。
-6. 列表的 **可部署/不可部署** 与框架关联的 **可用** 是不同层级状态。不要把“把整个模板切为 Available”写成创建步骤；应逐项核对依赖和关联状态。
-7. 卡数和具体资源方案在用户部署向导中结合业务参数与规格确认。创建模板弹窗不提供卡数、端口或健康检查配置；框架命令与服务开放项在 **框架配置** 维护。
-8. 用获批测试部署核对卡型、卡数、显存与启动结果；模板记录保存成功不等于服务已经运行。
-
-![推理模板列表](./images/inference-templates-inference-templates.png)
+3. 返回 **框架配置**，维护目标框架版本的 `KV Cache 量化方式`、镜像与标签、`启动命令（可选）`（可直接使用镜像默认入口）及 `服务开放` 端口与健康检查 API，确保状态消除 `不可用原因` 并转为 `可用`。
+4. 切换至用户侧 [部署模板](../../../../usermanual/ai-infra-on-prem/user/model-deployment/templates/)，确认目标模型与目标 NPU 加速卡显示为 `可部署`，按四步 `业务参数` 核对卡数与推荐规格。
+5. 用获批测试部署核对卡型、卡数、显存与启动结果；配置保存成功不等于服务已经运行。
 
 
 
@@ -71,4 +66,7 @@
 
 ## 操作手册
 
-[查看推理模板完整字段说明](/zh-CN/usermanual/ai-infra-on-prem/operator/templates/inference-templates/)
+- [模型配置](/zh-CN/usermanual/ai-infra-on-prem/operator/templates/models/)
+- [框架配置](/zh-CN/usermanual/ai-infra-on-prem/operator/templates/frames/)
+- [显存测算配置](/zh-CN/usermanual/ai-infra-on-prem/operator/templates/vram-config/)
+- [用户侧部署模板](/zh-CN/usermanual/ai-infra-on-prem/user/model-deployment/templates/)

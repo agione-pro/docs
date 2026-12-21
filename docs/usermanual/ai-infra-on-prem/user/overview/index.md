@@ -204,7 +204,7 @@ When the deployment entry is unavailable, a target specification cannot be reque
 
 1. Return to the `Specification Quota` table, record the target specification row with its `Quota` and `Used` values, and record the vendor and card model.
 2. Go to `Quotas & Usage > Usage` to verify the allocated quota and the consumption records of the current tenant or project.
-3. If the quota is sufficient but the instance still fails scheduling, check `Monitoring > Overview`, `Clusters`, `Nodes`, and `Devices` to verify whether the physical cards are fully occupied; the availability-zone entry and its values are outside this capture set.
+3. If the quota is sufficient but the instance still fails scheduling, coordinate with the operator to check [Resource Monitoring](../../operator/monitoring/resource/) and [Alert Events](../../operator/monitoring/events/) to verify whether physical cards are fully occupied or nodes report alerts.
 
 #### Result Validation
 

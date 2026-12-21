@@ -198,11 +198,11 @@ export const zhSidebar: DefaultTheme.Sidebar = {
               ],
             },
             {
-              text: '异构卡纳管：推理模板构建',
+              text: '异构卡纳管：模型与显存准备',
               collapsed: true,
               items: [
                 { text: '场景概览', link: '/zh-CN/userguide/scenarios/on-prem-inference-template/' },
-                { text: '构建 NPU 推理模板', link: '/zh-CN/userguide/scenarios/on-prem-inference-template/build-inference-template/' },
+                { text: '准备 NPU 模型与显存配置', link: '/zh-CN/userguide/scenarios/on-prem-inference-template/build-inference-template/' },
               ],
             },
             {
@@ -235,7 +235,7 @@ export const zhSidebar: DefaultTheme.Sidebar = {
               items: [
                 { text: '场景概览', link: '/zh-CN/userguide/scenarios/on-prem-resource-metering-monitoring/' },
                 { text: '配置租户 NPU 配额', link: '/zh-CN/userguide/scenarios/on-prem-resource-metering-monitoring/tenant-quotas/' },
-                { text: '监控设备、节点与作业', link: '/zh-CN/userguide/scenarios/on-prem-resource-metering-monitoring/resource-monitoring/' },
+                { text: '告警事件与资源监控', link: '/zh-CN/userguide/scenarios/on-prem-resource-metering-monitoring/resource-monitoring/' },
                 { text: '核对月度计量与明细', link: '/zh-CN/userguide/scenarios/on-prem-resource-metering-monitoring/metering-reconciliation/' },
               ],
             },
@@ -559,6 +559,15 @@ export const zhSidebar: DefaultTheme.Sidebar = {
               collapsed: false,
               items: [
                 {
+                  text: '运维',
+                  collapsed: false,
+                  items: [
+                    { text: '告警事件', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/monitoring/events/' },
+                    { text: '资源监控', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/monitoring/resource/' },
+                    { text: '客户用量', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/monitoring/customer/' },
+                  ],
+                },
+                {
                   text: '资源池',
                   collapsed: false,
                   items: [
@@ -568,8 +577,6 @@ export const zhSidebar: DefaultTheme.Sidebar = {
                     { text: '资源规格', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/resource-pools/resource-specs/' },
                     { text: '镜像组件', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/resource-pools/image-services/' },
                     { text: '对象存储组件', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/resource-pools/object-storage/' },
-                    { text: '块存储组件', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/resource-pools/block-storage/' },
-                    { text: '文件存储组件', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/resource-pools/file-storage/' },
                   ],
                 },
                 {
@@ -578,8 +585,6 @@ export const zhSidebar: DefaultTheme.Sidebar = {
                   items: [
                     { text: '模型配置', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/templates/models/' },
                     { text: '框架配置', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/templates/frames/' },
-                    { text: '推理模板', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/templates/inference-templates/' },
-                    { text: '显存计算', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/templates/vram-config/' },
                   ],
                 },
                 {
@@ -588,17 +593,6 @@ export const zhSidebar: DefaultTheme.Sidebar = {
                   items: [
                     { text: '用量限制', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/quotas-metering/usage-limits/' },
                     { text: '月度计量', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/quotas-metering/monthly-usage/' },
-                  ],
-                },
-                {
-                  text: '监控',
-                  collapsed: false,
-                  items: [
-                    { text: '统计概览', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/monitoring/overview/' },
-                    { text: '集群统计', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/monitoring/clusters/' },
-                    { text: '节点统计', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/monitoring/nodes/' },
-                    { text: '设备监控', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/monitoring/devices/' },
-                    { text: '作业监控', link: '/zh-CN/usermanual/ai-infra-on-prem/operator/monitoring/jobs/' },
                   ],
                 },
                 {
@@ -636,8 +630,6 @@ export const zhSidebar: DefaultTheme.Sidebar = {
                   collapsed: false,
                   items: [
                     { text: '对象存储', link: '/zh-CN/usermanual/ai-infra-on-prem/user/storage/object-storage/' },
-                    { text: '块存储', link: '/zh-CN/usermanual/ai-infra-on-prem/user/storage/block-storage/' },
-                    { text: '文件存储', link: '/zh-CN/usermanual/ai-infra-on-prem/user/storage/file-storage/' },
                   ],
                 },
                 {

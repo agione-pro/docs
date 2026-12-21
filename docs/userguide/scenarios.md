@@ -17,7 +17,7 @@ Scenario guides are organized around outcomes: what you want to accomplish. Choo
 
 ## Offline Verification Guide
 
-<a href="/downloads/agione-model-deployment-validation-guide-v2.html.txt" download="agione-model-deployment-validation-guide-v2.html">Download the AGIOne Model Deployment and Integration Verification Guide (bilingual HTML)</a>
+<a href="/downloads/agione-model-deployment-validation-guide-v3.html.txt" download="agione-model-deployment-validation-guide-v3.html">Download the AGIOne Model Deployment and Integration Verification Guide (bilingual HTML)</a>
 
 <ScenarioGuide />
 

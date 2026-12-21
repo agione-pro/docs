@@ -1,8 +1,8 @@
 # Regions & Zones
 
 ::: info Document Information
-Version: v2.3
-Updated: 2026-11-16
+Version: v2.4
+Updated: 2026-12-18
 :::
 
 ## Feature Overview
@@ -83,7 +83,7 @@ The `Actions` menu provides region-level actions according to the current state:
 Region details display the resource capabilities associated with the current region. Only bound component types are rendered; an unbound storage type does not show a section:
 
 - Image component: displays the `Gateway` row (gateway address, the image gateway configuration guide entry, and `Configure Data Gateway endpoint`), and the bound image service card with the registry address, `Username:`, repository count, enabled public image tag count, description, an unlabelled timestamp, and three icon buttons at the card footer: `Quota management`, `Health check`, and `Edit` (labels appear on hover).
-- Storage components: an enabled object storage component card displays the endpoint, provider region, `Access Key` (the value is masked and the `Copy Access Key` icon button sits next to it), available bucket count, reference bucket limit, capacity pricing, the description and `Created at:`, plus three icon buttons at the card footer (hover labels read `Configure limits for <name>`, `Health check <name>`, and `Edit <name>`). The card badge follows the component's own wording and may differ from the region badge (this card shows `Active` in the English UI); follow what the card shows. No file storage or block storage section is rendered on the current page.
+- Storage components: an enabled object storage component card displays the endpoint, provider region, `Access Key` (the value is masked and the `Copy Access Key` icon button sits next to it), available bucket count, reference bucket limit, capacity pricing, the description and `Created at:`, plus three icon buttons at the card footer (hover labels read `Configure limits for <name>`, `Health check <name>`, and `Edit <name>`). The card badge follows the component's own wording and may differ from the region badge (this card shows `Active` in the English UI); follow what the card shows.
 - Availability zones: the section title shows the zone count in parentheses. It displays each availability zone's display name, ID, status, and update time. The row action icons depend on the current state: a zone in the `Normal` state shows `Edit` and `Disable`; a disabled zone shows `Enable`; a zone in the `Abnormal` state shows `Edit` and `Delete`. A `Create AZ` button sits at the bottom of the section.
 
 Endpoint is the service access entry, usually used by the platform or jobs to access the corresponding component. IP is the service location address or access address, used to determine whether the component network is reachable.
@@ -146,15 +146,14 @@ Confirm the following first:
 
 #### Steps
 
-Add Region is a multi-step wizard. The `Creation steps` strip at the top always shows the following seven steps; later steps stay greyed out until the current one is completed:
+Add Region is a multi-step wizard. The creation steps strip at the top always shows the following six steps; later steps stay greyed out until the current one is completed:
 
 1. `01 Region details` — Set region attributes and bind image and storage services.
 2. `02 Create availability zone` — Configure zone identity and display name.
 3. `03 Connect compute cluster` — Provide cluster credentials and verify control plane connectivity.
-4. `04 Verify cluster user-service connectivity` — Configure the initial access route and test the cluster user service.
-5. `05 Configure accelerators` — Select existing models or onboard new heterogeneous hardware.
-6. `06 Configure specs and metrics` — Define compute resource specs, metric catalog, and pricing.
-7. `07 Initialize cluster settings` — Associate specs and configure shared storage and scheduling limits.
+4. `04 Configure accelerator resources` — Configure metrics, accelerator cards, and linked specifications.
+5. `05 Initialize cluster settings` — Review cluster details, verify specs, and configure model repository, shared storage, and scheduling limits.
+6. `06 Completion & Next Steps` — Review ongoing maintenance and activation instructions by menu.
 
 Step 1 in detail:
 
@@ -215,7 +214,7 @@ Edit a region when its multilingual display name or resource binding must change
 
 The **Edit Region** dialog is shown below. It is a single-page dialog (unlike the multi-step Add Region wizard) and keeps two sections, `Region Basics` and `Resource Binding`, pre-filled with the region's current values; the bound component names are masked in this figure, so use the values shown on the live page.
 
-![Edit Region dialog: read-only Region ID, Visibility Policy with Public Region selected, multilingual Display name, and Resource Binding rows for image service, object storage, file storage, and block storage](./images/edit-region.png)
+![Edit Region dialog: read-only Region ID, Visibility Policy with Public Region selected, multilingual Display name, and Resource Binding rows for Image Service and Object Storage](./images/edit-region.png)
 
 #### Result Validation
 
@@ -436,7 +435,7 @@ These are list-query controls; their descriptions retain the wording in Page Des
 | Availability Zone ID | Yes | Text | `wuhan-1` | Unique availability zone identifier that affects later cluster registration and scheduling scope. |
 | Region | Yes | Read-only (prefilled) | `wuhan` | The owning region shown in the availability zone dialog. It is prefilled from the region you opened and cannot be changed in the form. |
 | Image Component / Image Service (Harbor) | Required for region | Association card (Add Region wizard) / Dropdown (Edit Region dialog) | `image-xxx` | Image service bound to the region. It affects job image pulling. |
-| Object Storage Component / Object Storage | No | Association card (Add Region wizard) / Switch + Dropdown (Edit Region dialog) | Follow the page | Storage capability bound based on business requirements. Object storage is the only storage capability the page currently provides; file storage and block storage are not offered. |
+| Object Storage Component / Object Storage | No | Association card (Add Region wizard) / Switch + Dropdown (Edit Region dialog) | Follow the page | Object storage capability bound based on business requirements. |
 | Image Gateway Endpoint / Object Storage Gateway Endpoint | Depends on the component | Text | Follow the value shown on the page | Accepts a domain, an `IP:port`, or an address with a protocol; when no protocol is given, HTTPS is used. Values are environment-specific and may be internal; do not record them in this document, in shared documents, or in screenshots. Required-ness follows the live page. |
 | Description | No | Multi-line text | `Wuhan zone 1` | Records data center location, purpose, network boundary, or maintenance notes. |
 | Actions | Conditionally triggered | Button | `Create region and continue setup` / `Finish` / `Confirm` / `OK` / `Save` / `Cancel` / `Delete` | `Create region and continue setup` submits step 1 of the Add Region wizard and moves on, `Finish` ends the wizard (whether it also persists the region was not verified), `Confirm` submits a new availability zone, `OK` confirms the disable action, `Save` submits the data Gateway dialog, and `Delete` permanently removes an availability zone shown in the `Abnormal` state. All of them are real write actions — confirm the scope and impact before clicking them. |

@@ -3,11 +3,11 @@ prev: false
 next: true
 ---
 
-# Scenario Overview - On-Prem Inference Template Building
+# Scenario Overview - On-Prem Model & VRAM Preparation
 
-This scenario combines a model, inference framework, startup parameters, and resource specification into a reusable deployment template. The template defines the model/framework combination and adapted accelerator models; the actual card count and plan are confirmed from workload needs during deployment.
+This scenario describes how to prepare model configuration, VRAM estimation baselines, and reusable framework definitions so they combine with resource specifications into deployable templates for users. Models and frames bind adapted accelerator types; actual card counts and flavors are selected by users during deployment.
 
-An inference template links a model version with an adapted framework version. VRAM is accelerator memory, used to check the memory requirements of the model and runtime plan.
+Model configuration maintains sources and quantization versions, while framework configuration binds container runtimes, startup entrypoints, and service ports. VRAM is accelerator memory, used to check the memory requirements of the model and runtime plan.
 
 **Example scope:** The linked guides retain a four-NPU example. Use the actual hardware inventory, compatibility, and approved workload to determine model, count, and resource tiers; four cards or all one-/two-/four-card plans are not prerequisites for every environment.
 
@@ -21,13 +21,13 @@ An inference template links a model version with an adapted framework version. V
 
 ## Goals
 
-- Prepare model configuration, inference framework, and VRAM estimation, then create an inference template that uses an NPU resource specification.
-- Plan the card count required at deployment time and check the accelerator models bound to the template.
-- Allow users to deploy a model from the template.
+- Prepare model configuration, VRAM estimation baselines, and framework configuration so the target NPU flavor and framework combination become deployable in user templates.
+- Plan the card count required at deployment time and verify the accelerator models bound to frameworks and specifications.
+- Allow users to deploy a model from user-side **Templates**.
 
 ## Scenario Flow
 
-**Main path:** Maintain model configuration → Confirm inference framework → Validate VRAM estimation → Build the template → Validate the required card count and deployment settings → Publish to users
+**Main path:** Maintain model configuration → Validate VRAM estimation → Confirm framework configuration → Validate the required card count and deployment settings → Open for user deployment
 
 | Stage | Key Result |
 | --- | --- |

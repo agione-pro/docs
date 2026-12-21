@@ -90,10 +90,10 @@
 3. 选择目标环境中可用的加速卡。部署到 `Ascend 910B` 时选择 `Ascend 910B`；只有框架、镜像和资源规格已针对其他加速卡完成验证时，才改选其他型号。
 4. 点击 `确认`，保存框架关系。
 5. 基础验证阶段保持 `额外参数` 不变。如需修改，应先完成专业的推理性能调优。
-6. 将框架状态改为 `可用`。
-7. 保存模板，并确认它已成功显示在推理模板列表中。
+6. 确认框架版本状态为 `可用`（无 `不可用原因`），并与模型版本及目标加速卡兼容；如需调整显存估算或支持参数，点击页头 `显存测算配置` 进行核对。
+7. 保存配置并确认下游 `部署模板` 中目标模型处于 `可部署` 状态。
 
-![确认推理模板处于可用状态](../../usermanual/ai-infra-on-prem/operator/templates/inference-templates/images/manual-inference-templates.png)
+![确认框架配置处于可用状态](../../usermanual/ai-infra-on-prem/operator/templates/frames/images/manual-frames.png)
 
 **成功标准：** 模板关联了预期模型版本、框架、显存系数和加速卡关系；框架状态为 `可用`，且 End User 可以在部署页面选择该模板。
 
@@ -223,9 +223,9 @@ curl -X POST "${AGIONE_BASE_URL}/v1/chat/completions" \
 ## 相关文档
 
 - [模型配置](/zh-CN/usermanual/ai-infra-on-prem/operator/templates/models/)
-- [推理模板](/zh-CN/usermanual/ai-infra-on-prem/operator/templates/inference-templates/)
+- [框架配置](/zh-CN/usermanual/ai-infra-on-prem/operator/templates/frames/)
+- [显存测算配置](/zh-CN/usermanual/ai-infra-on-prem/operator/templates/vram-config/)
 - [部署模板](/zh-CN/usermanual/ai-infra-on-prem/user/model-deployment/templates/)
-- [模型实例](/zh-CN/usermanual/ai-infra-on-prem/user/model-deployment/instances/)
 - [模型实例](/zh-CN/usermanual/ai-infra-on-prem/user/model-deployment/instances/)
 - [我的模型](/zh-CN/usermanual/model-services/user/studio/my-models/)
 - [模型的体验与调用](/zh-CN/userguide/scenarios/model-experience-api-calling/)

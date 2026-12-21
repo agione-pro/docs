@@ -18,7 +18,7 @@ Credits are platform accounting units, while specification-quota consumption is 
 
 ## Steps
 
-1. Open [Usage Limits](../../../../usermanual/ai-infra-on-prem/operator/quotas-metering/usage-limits/), select the region and tenant, and expand resource limits and specification quota. Use the read-only recharge/consumption drawers to trace quota sources and use. Resource limits are quantities; specification quota is hours.
+1. Open [Usage Limits](../../../../usermanual/ai-infra-on-prem/operator/quotas-metering/usage-limits/), select the target tenant, and expand `Resource Limits` (CPU, memory, and accelerator caps) and `credits` (`Customer Available Balance`, `Last Month Spend`, `Current Month Spend`).
 
 2. Open [Monthly Usage](../../../../usermanual/ai-infra-on-prem/operator/quotas-metering/monthly-usage/), select the same tenant and billing cycle, and review resource type, specification, and summarized usage.
 
@@ -30,7 +30,7 @@ The image actually highlights **Usage Details**. It illustrates the record and s
 
 ![Trace summarized usage to the Usage Details tab](./images/monthly-usage-columns.png)
 
-4. Compare runtime and specification in device, node, and workload monitoring. Confirm that end time, card count, and metering unit agree.
+4. Compare node and workload runtime and specification in [Resource Monitoring](../../../../usermanual/ai-infra-on-prem/operator/monitoring/resource/) and [Alert Events](../../../../usermanual/ai-infra-on-prem/operator/monitoring/events/). Confirm that end time, card count, and metering unit agree.
 
 5. For an approved offline reconciliation, use **Detail Download** with the same filters. Do not select **Generate Usage** during read-only review, because it rewrites metering data. Keep the exported file under access control and record the selected tenant, region or availability zone, resource type, and time range with the evidence.
 

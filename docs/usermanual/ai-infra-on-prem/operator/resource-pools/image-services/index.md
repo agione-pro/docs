@@ -1,8 +1,8 @@
 # Image Services
 
 ::: info Document Information
-Version: v2.1
-Updated: 2026-11-16
+Version: v2.2
+Updated: 2026-12-18
 :::
 
 ## Feature Overview
@@ -46,7 +46,7 @@ Use this page to manage connected image components: their provider type, credent
 
 ![Image Services](./images/manual-image-services.png)
 
-Components are shown as cards. Each card shows its health state, `Repositories N items`, `Enabled public image tags N items`, and the bound regions, with a bare timestamp in the lower-right corner; the region line reads `No bound regions` while nothing is bound, and either counter shows `0 items` when empty. A Harbor card shows the registry address with `Copy registry address`, while a cloud card shows the account or Access Key line with a `Copy` action. Filter with the `All` / `Harbor` / `Huawei Cloud SWR` / `AWS ECR` / `Alibaba Cloud ACR Enterprise` tabs, type a component name, endpoint, region, or description into the search box whose placeholder is `Search by component name, endpoint, region or description...`, then click the search icon. The page header offers `Register`, and each card footer carries four icon-only entries whose labels appear on hover.
+Components are shown as cards. Each card shows its health state, `Registered repositories N items`, `Enabled public image tags N items`, and the bound regions, with a bare timestamp in the lower-right corner; the region line reads `No bound regions` while nothing is bound, and either counter shows `0 items` when empty. A Harbor card shows the registry address with `Copy registry address`, while a cloud card shows the account or Access Key line with a `Copy` action. The header provides the **Image Build Wizard** entry, source scope tabs (`All` / `Private image source` / `Public image source`), and provider filters (`All` / `Harbor` / `Huawei Cloud SWR` / `AWS ECR` / `Alibaba Cloud ACR Enterprise` / `Docker Hub` / `Quay.io` / `Standard OCI / Other`), along with a search box. The page header offers `Register`, and each card footer carries four icon-only entries whose labels appear on hover.
 
 ## Main Operations
 

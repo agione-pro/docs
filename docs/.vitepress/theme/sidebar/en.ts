@@ -239,11 +239,11 @@ export const enSidebar: DefaultTheme.Sidebar = {
               ],
             },
             {
-              text: "On-Prem Inference Template Building",
+              text: "On-Prem Model & VRAM Preparation",
               collapsed: true,
               items: [
                 { text: "Scenario Overview", link: "/userguide/scenarios/on-prem-inference-template/" },
-                { text: "Build an NPU Template", link: "/userguide/scenarios/on-prem-inference-template/build-inference-template/" },
+                { text: "Prepare NPU Models & VRAM Config", link: "/userguide/scenarios/on-prem-inference-template/build-inference-template/" },
               ],
             },
             {
@@ -276,7 +276,7 @@ export const enSidebar: DefaultTheme.Sidebar = {
               items: [
                 { text: "Scenario Overview", link: "/userguide/scenarios/on-prem-resource-metering-monitoring/" },
                 { text: "Tenant NPU Quotas", link: "/userguide/scenarios/on-prem-resource-metering-monitoring/tenant-quotas/" },
-                { text: "Device, Node, and Workload Monitoring", link: "/userguide/scenarios/on-prem-resource-metering-monitoring/resource-monitoring/" },
+                { text: "Alert Events & Resource Monitoring", link: "/userguide/scenarios/on-prem-resource-metering-monitoring/resource-monitoring/" },
                 { text: "Monthly Metering Reconciliation", link: "/userguide/scenarios/on-prem-resource-metering-monitoring/metering-reconciliation/" },
               ],
             },
@@ -599,6 +599,15 @@ export const enSidebar: DefaultTheme.Sidebar = {
               collapsed: false,
               items: [
                 {
+                  text: "Operations",
+                  collapsed: false,
+                  items: [
+                    { text: "Alert Events", link: "/usermanual/ai-infra-on-prem/operator/monitoring/events/" },
+                    { text: "Resource Monitoring", link: "/usermanual/ai-infra-on-prem/operator/monitoring/resource/" },
+                    { text: "Customer Usage", link: "/usermanual/ai-infra-on-prem/operator/monitoring/customer/" },
+                  ],
+                },
+                {
                   text: "Resource Pools",
                   collapsed: false,
                   items: [
@@ -608,8 +617,6 @@ export const enSidebar: DefaultTheme.Sidebar = {
                     { text: "Resource Specs", link: "/usermanual/ai-infra-on-prem/operator/resource-pools/resource-specs/" },
                     { text: "Image Services", link: "/usermanual/ai-infra-on-prem/operator/resource-pools/image-services/" },
                     { text: "Object Storage", link: "/usermanual/ai-infra-on-prem/operator/resource-pools/object-storage/" },
-                    { text: "Block Storage", link: "/usermanual/ai-infra-on-prem/operator/resource-pools/block-storage/" },
-                    { text: "File Storage", link: "/usermanual/ai-infra-on-prem/operator/resource-pools/file-storage/" },
                   ],
                 },
                 {
@@ -618,8 +625,6 @@ export const enSidebar: DefaultTheme.Sidebar = {
                   items: [
                     { text: "Models", link: "/usermanual/ai-infra-on-prem/operator/templates/models/" },
                     { text: "Frames", link: "/usermanual/ai-infra-on-prem/operator/templates/frames/" },
-                    { text: "Inference Templates", link: "/usermanual/ai-infra-on-prem/operator/templates/inference-templates/" },
-                    { text: "VRAM Config", link: "/usermanual/ai-infra-on-prem/operator/templates/vram-config/" },
                   ],
                 },
                 {
@@ -628,17 +633,6 @@ export const enSidebar: DefaultTheme.Sidebar = {
                   items: [
                     { text: "Usage Limits", link: "/usermanual/ai-infra-on-prem/operator/quotas-metering/usage-limits/" },
                     { text: "Monthly Usage", link: "/usermanual/ai-infra-on-prem/operator/quotas-metering/monthly-usage/" },
-                  ],
-                },
-                {
-                  text: "Monitoring",
-                  collapsed: false,
-                  items: [
-                    { text: "Overview", link: "/usermanual/ai-infra-on-prem/operator/monitoring/overview/" },
-                    { text: "Clusters", link: "/usermanual/ai-infra-on-prem/operator/monitoring/clusters/" },
-                    { text: "Nodes", link: "/usermanual/ai-infra-on-prem/operator/monitoring/nodes/" },
-                    { text: "Devices", link: "/usermanual/ai-infra-on-prem/operator/monitoring/devices/" },
-                    { text: "Jobs", link: "/usermanual/ai-infra-on-prem/operator/monitoring/jobs/" },
                   ],
                 },
                 {
@@ -676,8 +670,6 @@ export const enSidebar: DefaultTheme.Sidebar = {
                   collapsed: false,
                   items: [
                     { text: "Object Storage", link: "/usermanual/ai-infra-on-prem/user/storage/object-storage/" },
-                    { text: "Block Storage", link: "/usermanual/ai-infra-on-prem/user/storage/block-storage/" },
-                    { text: "File Storage", link: "/usermanual/ai-infra-on-prem/user/storage/file-storage/" },
                   ],
                 },
                 {

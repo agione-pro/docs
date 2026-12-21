@@ -43,7 +43,7 @@ Confirm that the task involves the billing period, region, resource name, tenant
 
 ## Page Description
 
-In the current operator Demo, `Monthly Metering` lists resource records in eight columns: `Billing Period`, `Tenant`, `Project`, `Resource`, `Region`, `Zone`, `First Metered`, and `Last Metered`. Switch to `Usage Details` for the 19-column metering table, the `Query Results` summary, and the `Generate Usage` and `Detail Download` entries described below.
+`Monthly Metering` lists resource records in eight columns: `Billing Period`, `Tenant`, `Project`, `Resource`, `Region`, `Zone`, `First Metered`, and `Last Metered`. Switch to `Usage Details` for the 19-column metering table, the `Query Results` summary, and the `Generate Usage` and `Detail Download` entries described below.
 
 ![Monthly Usage](./images/manual-monthly-usage.png)
 
@@ -89,7 +89,7 @@ The figure shows the historical empty-result example on `Monthly Metering`, with
 
 - On `Usage Details`, one resource can have multiple hourly rows within a billing period; do not count those rows as resources.
 - The `Status` and `Creation Time` columns and the `Confirm` action are from the older layout and do not appear on this page.
-- Screenshots were sanitized per G3 before ingestion; locate records by `Resource Name` and `Resource ID` when reconciling.
+- Locate records by `Resource Name` and `Resource ID` when reconciling against the live page.
 
 ### Check the Query Result Summary
 
@@ -145,7 +145,7 @@ The figure shows the right-hand columns on the `Usage Details` tab, not a `Month
 #### Notes
 
 - Record-by-record checks explain a single consumption only; return to the summary bar and the monthly bill for whole-month conclusions.
-- `Batch Number` is masked in the ingested screenshots; use the on-page value when tracing an actual batch.
+- Use the on-page `Batch Number` value when tracing records back to a specific generation or aggregation run.
 - Do not edit record values on the page; use `Generate Usage` to fill or recalculate.
 
 ### Generate Usage
