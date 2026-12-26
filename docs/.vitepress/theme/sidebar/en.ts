@@ -83,20 +83,20 @@ export const enSidebar: DefaultTheme.Sidebar = {
           link: "/installation/agione-deployment-requirements"
         },
         {
-          text: "Install AGIOne",
+          text: "Install AGIOne with ClusterD",
           collapsed: false,
           items: [
-            { text: "Install (Recommended)", link: "/installation/clusterd-agione-best-practices" },
-            {
-              text: "Command-Line Install (Retiring)",
-              collapsed: true,
-              items: [
-                { text: "Pre-install Check", link: "/installation/agione-precheck-environment-check" },
-                { text: "Single-Node Install", link: "/installation/agione-quick-install" },
-                { text: "Multi-Node Install", link: "/installation/agione-multi-node-install" },
-                { text: "Configuration Fields", link: "/installation/agione-install-config-reference" },
-              ],
-            },
+            { text: "Graphical Install", link: "/installation/clusterd-agione-best-practices" },
+          ],
+        },
+        {
+          text: "Historical Command-Line Reference (Retired)",
+          collapsed: true,
+          items: [
+            { text: "Pre-install Check", link: "/installation/agione-precheck-environment-check" },
+            { text: "Single-Node Install", link: "/installation/agione-quick-install" },
+            { text: "Multi-Node Install", link: "/installation/agione-multi-node-install" },
+            { text: "Configuration Fields", link: "/installation/agione-install-config-reference" },
           ],
         },
         {
@@ -104,8 +104,8 @@ export const enSidebar: DefaultTheme.Sidebar = {
           collapsed: false,
           items: [
             { text: "Before You Start", link: "/installation/deployment-requirements-for-managing-compute-nodes" },
-            { text: "Install (Recommended)", link: "/installation/quick-install-with-agione-clusterd" },
-            { text: "Command-Line Install", link: "/installation/quick-install-for-managing-compute-nodes" },
+            { text: "Graphical Install (Recommended)", link: "/installation/quick-install-with-agione-clusterd" },
+            { text: "Compute Cluster CLI", link: "/installation/quick-install-for-managing-compute-nodes" },
           ],
         },
         {

@@ -1,18 +1,18 @@
 # AGIOne Environment Installation and Deployment Guide
 
-::: warning Command-line installation is being retired
-New deployments use [Install AGIOne](./clusterd-agione-best-practices). See [What ClusterD Does](./clusterd-overview). Installation, upgrade, and removal are in [Install, Upgrade, and Uninstall](./clusterd/). This page is the `./agione` single-node command-line installation.
+::: warning Historical reference only
+The production download page no longer provides the AGIOne command-line installer. Do not use this page for a new deployment. New deployments must use [Install AGIOne with ClusterD](./clusterd-agione-best-practices). This page retains the historical `./agione` single-node procedure for existing environments.
 :::
 
 ## Introduction
 
 | Item | Content |
 |------|---------|
-| Applicable Role | First-time installer, delivery engineer, customer operations engineer |
-| Navigation Path | Deployment > Install AGIOne > Command-Line Install > Single-Node Install |
+| Applicable Role | Engineer maintaining an existing command-line deployment |
+| Navigation Path | Deployment > Historical Command-Line Reference > Single-Node Install |
 | Function Description | Guides users through AGIOne download, installation, access verification, and handover archiving on a single target host |
 
-This document applies to single-node / All in One deployment. If you are reading it for the first time, follow the timeline below first, then return to the detailed commands.
+This document applies only to an existing single-node / All in One deployment that already uses `./agione`. Do not use its command sequence to start a new deployment; use the ClusterD graphical installation guide instead.
 
 ### Beginner Explanation
 

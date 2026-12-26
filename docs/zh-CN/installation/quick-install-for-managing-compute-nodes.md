@@ -1,7 +1,7 @@
 # 安装算力集群
 
-::: tip 默认使用安装文档
-纳管算力默认使用 [安装算力](./quick-install-with-agione-clusterd)。ClusterD 是其中的网页程序，安装在控制端。说明见 [ClusterD 是什么](./clusterd-overview)，安装、升级和卸载见 [安装、升级与卸载](./clusterd/)。本文是命令行安装。
+::: tip 本文仅用于准备算力集群
+通过网页纳管算力请参阅 [安装算力](./quick-install-with-agione-clusterd)。下文的命令行工具用于准备 Kubernetes 算力集群及其组件，不用于安装 AGIOne 平台。新装平台请参阅 [安装 AGIOne](./clusterd-agione-best-practices)。
 :::
 
 ## 前言
@@ -9,7 +9,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 适用角色 | 算力集群实施工程师、GPU / NPU 节点运维工程师、客户平台管理员 |
-| 导航路径 | 部署 > 纳管算力 > 命令行安装 |
+| 导航路径 | 部署 > 纳管算力 > 算力集群命令行 |
 | 功能定位 | 指导用户完成纳管算力节点环境准备、安装包初始化、Kubernetes 集群安装、组件安装和基础验证 |
 
 本文适用于已经完成资源规划和环境调研的算力节点部署场景。如果加速卡、操作系统、端口或网络要求尚未确认，请先阅读 [纳管算力节点部署配置要求](./deployment-requirements-for-managing-compute-nodes)。

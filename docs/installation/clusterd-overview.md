@@ -9,6 +9,8 @@ ClusterD is the graphical control and orchestration tool used to deploy and mana
 
 ClusterD is not the AGIOne business platform itself. It is the control layer that helps an installer deliver AGIOne to one or more target nodes.
 
+For new AGIOne deployments, ClusterD is the only supported installation path. The production download page provides the ClusterD light and full packages for x86 and ARM architectures; it no longer provides the AGIOne command-line installer.
+
 ## ClusterD's Role
 
 | Question | Plain-language answer |

@@ -25,8 +25,8 @@ ClusterD 是安装时使用的网页程序，安装在控制端。安装人员�
 
 控制端为 Ubuntu 22.04，架构为 x86_64 或 ARM64 时，按下面顺序安装。主机检查、离线拷贝和轻量包见第 1～4 节。升级见 [第 6 节](#_6-升级-clusterd)，卸载见 [第 7 节](#_7-卸载-clusterd)。
 
-1. 打开 [发布包下载页]({{DOCS_RELEASE_PAGE_URL_ZH}})，复制与本机 `uname -m` 匹配的全量包 URL，以及该包自己的 SHA-256。
-2. 在控制端执行下面的命令。把 URL、文件名中的 `XXX` 和 SHA-256 换成下载页上的值。ARM64 控制端把文件名中的 `x86_64` 改成 `arm64`。
+1. 打开 [发布包下载页]({{DOCS_RELEASE_PAGE_URL_ZH}})，按控制端的 `uname -m` 结果选择对应架构。需要随包离线资源时选全量包。
+2. 在下列命令中填入安装包 URL、完整的 `.tar.gz` 文件名和对应的 SHA-256 校验值，然后在控制端执行。文件名以下载页为准，不按版本或架构自行拼接。
 3. 日志末尾出现 `agione-clusterd-install-ok`，并且 `systemctl is-active agione-clusterd` 输出 `active` 后，用浏览器打开 `http://<控制端 IP>:18093/`，首次访问时创建账户。
 
 ```bash
@@ -37,7 +37,7 @@ mkdir -p /opt/clusterd-packages
 cd /opt/clusterd-packages
 
 CLUSTERD_PACKAGE_URL="<CLUSTERD_PACKAGE_URL>"
-CLUSTERD_PACKAGE_NAME="agione-clusterd-full-release-XXX-linux-x86_64.tar.gz"
+CLUSTERD_PACKAGE_NAME="<CLUSTERD_PACKAGE_FILENAME>"
 CLUSTERD_PACKAGE_SHA256="<TRUSTED_OUTER_ARCHIVE_SHA256>"
 
 curl --fail --location --output "$CLUSTERD_PACKAGE_NAME" "$CLUSTERD_PACKAGE_URL"
@@ -89,6 +89,8 @@ systemctl is-active agione-clusterd
 
 **ClusterD 下载页：**
 
+生产下载页仅包含 ClusterD 图形化部署包。`x86_64` 主机选择左侧 x86 栏，`arm64` / `aarch64` 主机选择右侧 ARM 栏，再选择轻量包或全量包。窄屏显示时，x86 栏在上、ARM 栏在下。AGIOne 命令行安装器已不再在该页面发布。
+
 [打开 AGIOne 与 ClusterD 发布包下载页]({{DOCS_RELEASE_PAGE_URL_ZH}})
 
 下载页提供当前 ClusterD 轻量包、全量包、准确文件名以及对应的 SHA-256 文件。请根据 ClusterD 主机架构选择安装包，再将安装包 URL 和对应 SHA-256 值填入第 3 节命令。不同安装包或不同版本的校验值不能混用。
@@ -96,15 +98,15 @@ systemctl is-active agione-clusterd
 ARM64 主机请使用下载页发布的 ARM64 包，或向交付方取得对应安装包；不要只修改 URL 中的架构名称。
 
 ::: warning 下载后核对文件名和校验值
-执行第 3 节命令前，从下载页复制所选安装包 URL，填入 `<CLUSTERD_PACKAGE_URL>`；将 `XXX` 替换为所选安装包版本，并从该安装包对应的 SHA-256 文件复制值，填入 `<TRUSTED_OUTER_ARCHIVE_SHA256>`。全量包和轻量包的校验值不能混用。使用其他版本或 ARM64 包时，只能使用该安装包对应的地址和校验值。
+将安装包 URL 填入 `<CLUSTERD_PACKAGE_URL>`，完整的 `.tar.gz` 文件名填入 `<CLUSTERD_PACKAGE_FILENAME>`。打开该包对应的 `.sha256` 文件，只复制行首 64 个十六进制字符，填入 `<TRUSTED_OUTER_ARCHIVE_SHA256>`；不要复制校验文件链接，也不要带上校验值后面的文件名。三项必须来自同一发布版本、架构和包型。
 :::
 
 ### 1.1 选择安装包
 
-| 安装包 | 文件名示例 | 如何选择 |
-| --- | --- | --- |
-| 全量包，推荐用于离线交付 | `agione-clusterd-full-release-XXX-linux-<arch>.tar.gz` | 自带与包架构匹配的离线资源，安装后可选择离线部署 AGIOne |
-| 轻量包 | `agione-clusterd-release-XXX-linux-<arch>.tar.gz` | 主机需要 Python 3.10 或以上；部署时需在线获取资源，或先导入匹配的离线资源 |
+| 安装包 | 如何选择 |
+| --- | --- |
+| 全量包，推荐用于离线交付 | 自带与包架构匹配的离线资源，安装后可选择离线部署 AGIOne |
+| 轻量包 | 主机需要 Python 3.10 或以上；部署时需在线获取资源，或先导入匹配的离线资源 |
 
 后续以全量包为例。使用轻量包时，替换对应的下载地址和文件名，安装命令相同。
 
@@ -112,12 +114,12 @@ ARM64 主机请使用下载页发布的 ARM64 包，或向交付方取得对应�
 
 ### 1.2 选择主机对应的架构
 
-在准备安装 ClusterD 的主机执行 `uname -m`，将文件名中的 `<arch>` 替换为下表的包架构：
+在准备安装 ClusterD 的主机执行 `uname -m`，再到下载页选择对应栏：
 
-| `uname -m` 输出 | 包架构 `<arch>` | 全量包文件名示例 |
-| --- | --- | --- |
-| `x86_64` 或 `amd64` | `x86_64` | `agione-clusterd-full-release-XXX-linux-x86_64.tar.gz` |
-| `aarch64` 或 `arm64` | `arm64` | `agione-clusterd-full-release-XXX-linux-arm64.tar.gz` |
+| `uname -m` 输出 | 下载页对应栏 |
+| --- | --- |
+| `x86_64` 或 `amd64` | X86 |
+| `aarch64` 或 `arm64` | ARM |
 
 **安装包必须匹配 ClusterD 主机，而不是 AGIOne 目标节点。**例如，ARM64 主机上的 ClusterD 可以部署 x86_64 AGIOne，反之亦然；但必须准备目标架构的部署资源，同一个 AGIOne 集群的节点应使用同一种架构。
 
@@ -178,17 +180,16 @@ mkdir -p /opt/clusterd-packages
 cd /opt/clusterd-packages
 ```
 
-下面自动识别 ClusterD 主机架构。将 URL、文件名中的 `XXX` 和 SHA-256 替换为本次交付的实际内容；使用轻量包时同时替换文件名前缀。SHA-256 是 64 位十六进制文本，不是下载地址。
+按第 1 节填入安装包 URL、完整文件名和可信的 SHA-256。以下架构检查会拒绝不支持的主机，不会自动选择或重命名安装包。
 
 ```bash
 case "$(uname -m)" in
-  x86_64|amd64) CLUSTERD_HOST_ARCH="x86_64" ;;
-  aarch64|arm64) CLUSTERD_HOST_ARCH="arm64" ;;
+  x86_64|amd64|aarch64|arm64) ;;
   *) printf '%s\n' "Unsupported host architecture." >&2; exit 1 ;;
 esac
 
 CLUSTERD_PACKAGE_URL="<CLUSTERD_PACKAGE_URL>"
-CLUSTERD_PACKAGE_NAME="agione-clusterd-full-release-XXX-linux-${CLUSTERD_HOST_ARCH}.tar.gz"
+CLUSTERD_PACKAGE_NAME="<CLUSTERD_PACKAGE_FILENAME>"
 CLUSTERD_PACKAGE_SHA256="<TRUSTED_OUTER_ARCHIVE_SHA256>"
 
 curl --fail --location --output "$CLUSTERD_PACKAGE_NAME" "$CLUSTERD_PACKAGE_URL"
@@ -200,7 +201,7 @@ curl --fail --location --output "$CLUSTERD_PACKAGE_NAME" "$CLUSTERD_PACKAGE_URL"
 
 这一步用于确认文件下载或传输后没有损坏，**使用 SHA-256，不是 MD5**。
 
-当前下载的 `.sha256` 文件包含发布服务器上的 `/root/dist/` 路径，不是安装主机的本地路径。请使用第 1 节所链接校验文件中的对应 SHA-256 值，按下面命令校验实际下载的本地文件；不要直接对原校验文件执行 `sha256sum -c`。
+发布的 `.sha256` 文件可能记录发布服务器上的文件路径。下方命令会把可信校验值和本地文件名配对；不要直接对下载的 `.sha256` 文件执行 `sha256sum -c`。
 
 ```bash
 printf '%s  %s\n' "$CLUSTERD_PACKAGE_SHA256" "$CLUSTERD_PACKAGE_NAME" | sha256sum -c -
@@ -334,13 +335,14 @@ ClusterD 登录账户、目标节点 SSH 账户和 AGIOne 登录账户用途不�
 
 ### 6.2 检查并执行升级
 
-在 ClusterD 主机打开 root Bash，进入**新版本**解压目录。下例使用 x86_64 全量包，将 `XXX` 替换为实际新版本；ARM64 主机将目录名中的 `x86_64` 改为 `arm64`，轻量包使用对应的目录名。
+在 ClusterD 主机打开 root Bash，进入**新版本**解压目录。将 `CLUSTERD_PACKAGE_NAME` 设为第 3 节使用的完整安装包文件名，包含 `.tar.gz`。命令去掉该后缀后进入解压生成的目录。
 
 ```bash
 sudo -i
 bash
 set -e
-cd /opt/clusterd-packages/agione-clusterd-full-release-XXX-linux-x86_64
+CLUSTERD_PACKAGE_NAME="<NEW_CLUSTERD_PACKAGE_FILENAME>"
+cd "/opt/clusterd-packages/${CLUSTERD_PACKAGE_NAME%.tar.gz}"
 bash install.sh upgrade --dry-run
 ```
 
