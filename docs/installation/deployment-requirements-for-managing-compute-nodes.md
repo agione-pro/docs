@@ -8,7 +8,7 @@
 | Navigation Path | Deployment > Onboard Compute > Before You Start |
 | Function Description | Helps users complete environment survey, accelerator compatibility validation, resource sizing, port, and network planning before compute node installation |
 
-This document describes whether the compute nodes are ready for onboarding. After the checks, continue with [Install Compute](./quick-install-with-agione-clusterd). The command-line installation is [Install the Compute Cluster](./quick-install-for-managing-compute-nodes). See [What ClusterD Does](./clusterd-overview). Installation and upgrade are in [Install, Upgrade, and Uninstall](./clusterd/).
+This document describes whether compute nodes are ready for onboarding. After the checks, continue with [Install Compute](./quick-install-with-agione-clusterd) in the Web interface. To prepare a Kubernetes compute cluster and its components from the command line, see [Compute Cluster CLI](./quick-install-for-managing-compute-nodes). That workflow does not install the AGIOne platform. See [What ClusterD Does](./clusterd-overview) or [Install, Upgrade, and Uninstall](./clusterd/) for ClusterD itself.
 
 ### Beginner Explanation
 
@@ -22,7 +22,7 @@ This document is the preparation checklist for GPU / NPU nodes. It helps you con
 | Step 2: Compatibility validation | Confirm GPU / NPU model, CPU architecture, and operating system support | Accelerator and OS combination is deployable |
 | Step 3: Resource planning | Confirm Master, etcd, and Worker node count and specifications | Node role and sizing list is confirmed |
 | Step 4: Network and port planning | Allow Kubernetes API, Harbor, AGIOne access, and monitoring ports | Firewall / security group rules are ready |
-| Step 5: Enter deployment | Onboard the cluster with Install Compute; use the command line when the Web path is not used | Compute cluster onboarding can start |
+| Step 5: Enter deployment | Onboard the cluster with Install Compute through the Web interface | Compute cluster onboarding can start |
 
 ## Terminology Quick Reference
 

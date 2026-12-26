@@ -8,7 +8,7 @@
 | 导航路径 | 部署 > 纳管算力 > 纳管前准备 |
 | 功能定位 | 在算力节点安装前，帮助用户完成环境调研、加速卡兼容性确认、资源规格、端口和网络规划 |
 
-本文说明这些算力节点是否已经具备纳管条件。检查完成后，按 [安装算力](./quick-install-with-agione-clusterd) 继续。命令行安装见 [安装算力集群](./quick-install-for-managing-compute-nodes)。ClusterD 的说明见 [ClusterD 是什么](./clusterd-overview)，安装和升级见 [安装、升级与卸载](./clusterd/)。
+本文用于确认算力节点是否具备纳管条件。检查完成后，通过网页界面的 [安装算力](./quick-install-with-agione-clusterd) 继续。如果需要通过命令行准备 Kubernetes 算力集群及其组件，参阅 [算力集群命令行](./quick-install-for-managing-compute-nodes)；该流程不安装 AGIOne 平台。关于 ClusterD 本身，参阅 [ClusterD 是什么](./clusterd-overview) 或 [安装、升级与卸载](./clusterd/)。
 
 ### 新手理解
 
@@ -22,7 +22,7 @@
 | 第 2 步：兼容性确认 | 确认 GPU / NPU 型号、CPU 架构和操作系统支持情况 | 加速卡和操作系统组合可部署 |
 | 第 3 步：资源规划 | 确认 Master、etcd、Worker 节点数量和规格 | 节点角色和规格清单已确认 |
 | 第 4 步：网络与端口规划 | 放通 Kubernetes API、Harbor、AGIOne 访问和监控端口 | 防火墙 / 安全组规则已准备 |
-| 第 5 步：进入部署 | 按安装算力文档纳管集群；不使用网页时改用命令行安装 | 可开始算力集群纳管 |
+| 第 5 步：进入部署 | 按安装算力文档通过网页界面纳管集群 | 可开始算力集群纳管 |
 
 ## 术语速查
 

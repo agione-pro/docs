@@ -14,6 +14,7 @@ Functional baseline: User Manual updated on 2026-07-10
 | **Conditionally supported** | Availability depends on version, platform configuration, delivery package, infrastructure combination, or project validation. |
 | **Planned** | The capability is on the roadmap but is not currently available for production delivery. |
 | **Temporarily unsupported** | The current version must not be planned around this capability. |
+| **Retired** | No longer offered for new deployments. Historical material is for existing environments only. |
 
 This matrix is the product-level status entry. Release notes, the delivered package, the live environment, and project validation take precedence for a specific delivery.
 
@@ -68,8 +69,8 @@ The matrix does not claim support for a specific API protocol, model family, con
 
 | Deployment Area | Status | Source and Boundary |
 | --- | --- | --- |
-| AGIOne application single-node quick installation | Supported | Intended for the scope described in the [Quick Installation Guide](../../installation/agione-quick-install); suitability for production must be assessed separately. |
-| AGIOne application host-mode multi-node installation | Supported | Node roles, SSH, private IPs, offline assets, ports, and data safety requirements apply. See [Multi-node Installation](../../installation/agione-multi-node-install). |
+| AGIOne graphical installation with ClusterD | Supported | The only supported installation path for new deployments. Choose a single-node, primary/standby, or multi-node topology in the wizard and run its environment check. See [Install AGIOne](../../installation/clusterd-agione-best-practices). |
+| AGIOne command-line installation | Retired | The download page no longer offers the command-line installer. The old guides are retained only for existing environments. |
 | Compute-node Kubernetes onboarding | Supported | OS, CPU architecture, Kubernetes, driver, device plugin, network, and storage requirements apply. See [Compute Node Requirements](../../installation/deployment-requirements-for-managing-compute-nodes). |
 | Offline delivery | Conditionally supported | Delivery bundle completeness and image, runtime, and checksum availability must be verified. |
 

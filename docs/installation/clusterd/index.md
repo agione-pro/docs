@@ -25,8 +25,8 @@ ClusterD is the Web program used during installation. It runs on the control hos
 
 Use this sequence when the control host is Ubuntu 22.04 on x86_64 or ARM64. Host checks, offline transfer, and the light package are in sections 1–4. Upgrade is in [section 6](#_6-upgrade-clusterd). Removal is in [section 7](#_7-uninstall-clusterd).
 
-1. Open the [release download page]({{DOCS_RELEASE_PAGE_URL_EN}}) and copy the full-package URL that matches this host's `uname -m`, plus that package's own SHA-256.
-2. Run the commands below on the control host. Replace the URL, `XXX` in the filename, and the SHA-256 with the values from the download page. On an ARM64 control host, change `x86_64` in the filename to `arm64`.
+1. Open the [release download page]({{DOCS_RELEASE_PAGE_URL_EN}}) and choose the package matching the control host's `uname -m`. Choose the full package if you need bundled offline resources.
+2. Set the package URL, exact `.tar.gz` filename, and matching SHA-256 value below, then run the commands on the control host. Use the published filename as-is; do not build it from a version or architecture.
 3. When the log ends with `agione-clusterd-install-ok` and `systemctl is-active agione-clusterd` prints `active`, open `http://<control-host-IP>:18093/` and create an account on the first visit.
 
 ```bash
@@ -37,7 +37,7 @@ mkdir -p /opt/clusterd-packages
 cd /opt/clusterd-packages
 
 CLUSTERD_PACKAGE_URL="<CLUSTERD_PACKAGE_URL>"
-CLUSTERD_PACKAGE_NAME="agione-clusterd-full-release-XXX-linux-x86_64.tar.gz"
+CLUSTERD_PACKAGE_NAME="<CLUSTERD_PACKAGE_FILENAME>"
 CLUSTERD_PACKAGE_SHA256="<TRUSTED_OUTER_ARCHIVE_SHA256>"
 
 curl --fail --location --output "$CLUSTERD_PACKAGE_NAME" "$CLUSTERD_PACKAGE_URL"
@@ -89,6 +89,8 @@ For a fully offline host, place the same package in `/opt/clusterd-packages`, sk
 
 **ClusterD download page:**
 
+The production page contains only ClusterD graphical-deployment packages. Select the x86 column for `x86_64` hosts or the ARM column for `arm64` / `aarch64` hosts, then choose the light or full package. On narrow screens, the x86 section appears above the ARM section. The AGIOne command-line installer is no longer published there.
+
 [Open the AGIOne and ClusterD release download page]({{DOCS_RELEASE_PAGE_URL_EN}})
 
 The page provides the current ClusterD light and full packages, their exact filenames, and the matching SHA-256 files. Select the package that matches the ClusterD host architecture, then copy the package URL and its corresponding SHA-256 value into the commands in section 3. Do not use a checksum from another package or release.
@@ -96,15 +98,15 @@ The page provides the current ClusterD light and full packages, their exact file
 For an ARM64 host, use the published ARM64 package shown on the page or obtain the matching package from your delivery contact; do not simply change the architecture name in a URL.
 
 ::: warning Check the filename and trusted checksum after downloading
-Before running the commands in section 3, copy the selected package URL from the download page into `<CLUSTERD_PACKAGE_URL>`, replace `XXX` with the selected package version, and copy the matching value from the package's SHA-256 file into `<TRUSTED_OUTER_ARCHIVE_SHA256>`. Full and light package checksums are not interchangeable. For another version or an ARM64 package, use the URL and checksum published for that exact package.
+Copy the selected package URL into `<CLUSTERD_PACKAGE_URL>` and its complete `.tar.gz` filename into `<CLUSTERD_PACKAGE_FILENAME>`. Open that package's `.sha256` file and copy only the 64 hexadecimal characters at the start of the line into `<TRUSTED_OUTER_ARCHIVE_SHA256>`. Do not copy the digest file's URL or the filename that follows the digest. Use all three values from the same release entry, architecture, and package type.
 :::
 
 ### 1.1 Choose a package
 
-| Package | Example filename | When to choose it |
-| --- | --- | --- |
-| Full package, recommended for offline delivery | `agione-clusterd-full-release-XXX-linux-<arch>.tar.gz` | Includes offline resources matching the package architecture; select offline AGIOne deployment after installation |
-| Light package | `agione-clusterd-release-XXX-linux-<arch>.tar.gz` | Host needs Python 3.10 or later; deployment requires online resources or matching offline resources imported beforehand |
+| Package | When to choose it |
+| --- | --- |
+| Full package, recommended for offline delivery | Includes offline resources matching the package architecture; select offline AGIOne deployment after installation |
+| Light package | Host needs Python 3.10 or later; deployment requires online resources or matching offline resources imported beforehand |
 
 The following steps use a full package. For a light package, substitute its URL and filename; the installation command is the same.
 
@@ -112,12 +114,12 @@ The following steps use a full package. For a light package, substitute its URL 
 
 ### 1.2 Choose the host architecture
 
-Run `uname -m` on the host where ClusterD will be installed. Replace `<arch>` in the filename using this table:
+Run `uname -m` on the host where ClusterD will be installed, then select the corresponding section on the download page:
 
-| `uname -m` output | Package architecture `<arch>` | Full package example |
-| --- | --- | --- |
-| `x86_64` or `amd64` | `x86_64` | `agione-clusterd-full-release-XXX-linux-x86_64.tar.gz` |
-| `aarch64` or `arm64` | `arm64` | `agione-clusterd-full-release-XXX-linux-arm64.tar.gz` |
+| `uname -m` output | Section on the download page |
+| --- | --- |
+| `x86_64` or `amd64` | X86 |
+| `aarch64` or `arm64` | ARM |
 
 **The package must match the ClusterD host, not the AGIOne target nodes.** For example, ClusterD on an ARM64 host can deploy x86_64 AGIOne, and vice versa, provided target-architecture resources are available. Nodes within one AGIOne cluster must use the same architecture.
 
@@ -178,17 +180,16 @@ mkdir -p /opt/clusterd-packages
 cd /opt/clusterd-packages
 ```
 
-The following detects the ClusterD host architecture automatically. Replace the URL, `XXX` in the filename, and SHA-256 with the actual delivery details; also change the filename prefix for a light package. SHA-256 is a 64-character hexadecimal string, not a download URL.
+Use the package URL, exact filename, and trusted SHA-256 from section 1. The architecture check below rejects unsupported hosts; it does not choose or rename the package for you.
 
 ```bash
 case "$(uname -m)" in
-  x86_64|amd64) CLUSTERD_HOST_ARCH="x86_64" ;;
-  aarch64|arm64) CLUSTERD_HOST_ARCH="arm64" ;;
+  x86_64|amd64|aarch64|arm64) ;;
   *) printf '%s\n' "Unsupported host architecture." >&2; exit 1 ;;
 esac
 
 CLUSTERD_PACKAGE_URL="<CLUSTERD_PACKAGE_URL>"
-CLUSTERD_PACKAGE_NAME="agione-clusterd-full-release-XXX-linux-${CLUSTERD_HOST_ARCH}.tar.gz"
+CLUSTERD_PACKAGE_NAME="<CLUSTERD_PACKAGE_FILENAME>"
 CLUSTERD_PACKAGE_SHA256="<TRUSTED_OUTER_ARCHIVE_SHA256>"
 
 curl --fail --location --output "$CLUSTERD_PACKAGE_NAME" "$CLUSTERD_PACKAGE_URL"
@@ -200,7 +201,7 @@ For an air-gapped host, transfer the package to `/opt/clusterd-packages` using d
 
 This checks that the file was not damaged during download or transfer. **It uses SHA-256, not MD5.**
 
-The current downloadable `.sha256` files contain the release server's `/root/dist/` paths, not local paths on the installation host. Use the matching SHA-256 value from the checksum file linked in section 1 and the command below to verify the actual local file; do not pass the original checksum file directly to `sha256sum -c`.
+The published `.sha256` file may name a file path on the release server. The command below pairs its trusted digest with your local filename. Do not pass the downloaded `.sha256` file directly to `sha256sum -c`.
 
 ```bash
 printf '%s  %s\n' "$CLUSTERD_PACKAGE_SHA256" "$CLUSTERD_PACKAGE_NAME" | sha256sum -c -
@@ -334,13 +335,14 @@ This updates the ClusterD program, Web interface, and execution engine, and rest
 
 ### 6.2 Check and run upgrade
 
-Open root Bash on the ClusterD host and enter the **new version's** extracted directory. This example uses an x86_64 full package. Replace `XXX` with the actual new version; on ARM64, change `x86_64` in the directory name to `arm64`. Use the matching directory name for a light package.
+Open root Bash on the ClusterD host and enter the **new version's** extracted directory. Set `CLUSTERD_PACKAGE_NAME` to the exact filename used in section 3, including `.tar.gz`. Removing the suffix gives the directory created by extraction.
 
 ```bash
 sudo -i
 bash
 set -e
-cd /opt/clusterd-packages/agione-clusterd-full-release-XXX-linux-x86_64
+CLUSTERD_PACKAGE_NAME="<NEW_CLUSTERD_PACKAGE_FILENAME>"
+cd "/opt/clusterd-packages/${CLUSTERD_PACKAGE_NAME%.tar.gz}"
 bash install.sh upgrade --dry-run
 ```
 

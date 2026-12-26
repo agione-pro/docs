@@ -47,20 +47,20 @@ export const zhSidebar: DefaultTheme.Sidebar = {
       items: [
         { text: '部署综述', link: '/zh-CN/installation/agione-deployment-requirements' },
         {
-          text: '安装 AGIOne',
+          text: '使用 ClusterD 安装 AGIOne',
           collapsed: false,
           items: [
-            { text: '安装（推荐）', link: '/zh-CN/installation/clusterd-agione-best-practices' },
-            {
-              text: '命令行安装（停用中）',
-              collapsed: true,
-              items: [
-                { text: '安装前预检', link: '/zh-CN/installation/agione-precheck-environment-check' },
-                { text: '单节点安装', link: '/zh-CN/installation/agione-quick-install' },
-                { text: '多节点安装', link: '/zh-CN/installation/agione-multi-node-install' },
-                { text: '配置字段', link: '/zh-CN/installation/agione-install-config-reference' },
-              ],
-            },
+            { text: '图形化安装', link: '/zh-CN/installation/clusterd-agione-best-practices' },
+          ],
+        },
+        {
+          text: '历史命令行参考（已停用）',
+          collapsed: true,
+          items: [
+            { text: '安装前预检', link: '/zh-CN/installation/agione-precheck-environment-check' },
+            { text: '单节点安装', link: '/zh-CN/installation/agione-quick-install' },
+            { text: '多节点安装', link: '/zh-CN/installation/agione-multi-node-install' },
+            { text: '配置字段', link: '/zh-CN/installation/agione-install-config-reference' },
           ],
         },
         {
@@ -68,8 +68,8 @@ export const zhSidebar: DefaultTheme.Sidebar = {
           collapsed: false,
           items: [
             { text: '纳管前准备', link: '/zh-CN/installation/deployment-requirements-for-managing-compute-nodes' },
-            { text: '安装（推荐）', link: '/zh-CN/installation/quick-install-with-agione-clusterd' },
-            { text: '命令行安装', link: '/zh-CN/installation/quick-install-for-managing-compute-nodes' },
+            { text: '图形化安装（推荐）', link: '/zh-CN/installation/quick-install-with-agione-clusterd' },
+            { text: '算力集群命令行', link: '/zh-CN/installation/quick-install-for-managing-compute-nodes' },
           ],
         },
         {

@@ -3,10 +3,12 @@
 :::: info Document Information
 Version: v1.0
 Updated: 2026-07-13
-Fact source: Current installation guide
+Scope: Existing deployments only
 ::::
 
-This document is used before AGIOne local deployment or cloud-native deployment to determine whether the environment meets installation prerequisites, identify delivery risks, and produce a remediation and go-live checklist.
+::: warning Historical assessment for existing environments
+This page and its downloadable worksheet document earlier delivery workflows. The AGIOne command-line installer has been retired. For a new deployment, use the [Deployment Guide](../../installation/agione-deployment-requirements) to plan resources, then run the environment check in [the ClusterD wizard](../../installation/clusterd-agione-best-practices#_4-8-step-2-run-the-environment-check). Do not apply the requirements below to ClusterD.
+:::
 
 > 📥 **Download fillable template:** <a href="/downloads/AGIOne_Environment_Quick_Assessment.xlsx" download>Environment Quick Assessment (.xlsx)</a>
 
@@ -219,7 +221,7 @@ This document is used before AGIOne local deployment or cloud-native deployment 
 ## Related Documentation
 
 - [Installation Guide](../../installation/)
-- [Pre-installation Environment Check](../../installation/agione-precheck-environment-check)
+- [ClusterD Environment Check](../../installation/clusterd-agione-best-practices#_4-8-step-2-run-the-environment-check)
 - [Network Planning](../technical/network)
 - [Support Matrix](../limitations/support-matrix)
 - [Quick Requirement Survey](./quick-requirement-investigation)
