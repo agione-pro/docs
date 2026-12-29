@@ -9,59 +9,10 @@ Before modifying any file in this repository, read:
 1. `README.md` for the current repository structure, commands, and content rules.
 2. `GUIDE.md` for VitePress maintenance, navigation, configuration, deployment, and user-guide scenario conventions.
 
-Before creating, replacing, or cropping any screenshot, read `SCREENSHOT_GUIDE.md`.
-It defines the fixed viewport, bilingual capture, drawer handling, post-processing,
-verification checklist, and known pitfalls. Screenshots produced by any other method
-must still satisfy that guide.
-
-Two rules are non-negotiable:
-
-- **Dialogs, drawers, and single cards are captured as elements.** Never take a
-  full-page screenshot and crop it down: the modal mask (`rgba(0,0,0,.5)`) and the
-  page behind it get baked into the image, and any crop line slices the dialog top
-  and the sidebar's first row.
-- **The top-navigation crop height is measured from the DOM at capture time**
-  (`getComputedStyle`/`getBoundingClientRect` on `.header-bar`, currently 56 CSS px),
-  then multiplied by the device pixel ratio. Never hard-code it, and never reuse a
-  value calibrated on a 2x image (112 px) on a 1x image — that crops exactly twice
-  the intended height.
-
-Ready-made tooling: `scripts/render-shot.py` implements this guide end to end.
-Prefer it over ad-hoc Playwright scripts.
-
-One-time setup (Python 3.10+):
-
-```bash
-python -m pip install playwright pillow
-```
-
-No extra browser download is needed — the script reuses the system Edge
-(`channel="msedge"`) and falls back to Chrome. Point it at your own environment with
-`--base-url` (local, test, or demo); the default host is only a placeholder.
-
-| Subcommand | What it does |
-| --- | --- |
-| `login` | Log in once and store the browser session state for reuse. |
-| `shoot --recipe <name>` | Batch-render a documented page recipe, bilingual, with post-processing. |
-| `capture` | One-off grab of any dialog / drawer / page from the command line — no recipe code needed. |
-| `audit --dir docs` | Scan every PNG for the three composition defects below. |
-
-```bash
-# grab a dialog (auto element capture + transparent rounded corners + width guard)
-python scripts/render-shot.py capture \
-  --base-url "http://<your-host>" \
-  --url "/user/user-space/team-members" --name "add-member" \
-  --mode element --selector ".el-dialog" --click "button:has-text('Add Member')" \
-  --lang en --state .auth/state.json --out docs/usermanual/settings/operator/members-roles/members/images
-
-# run the composition audit before finishing any screenshot task
-python scripts/render-shot.py audit --dir docs
-```
-
-`audit` flags three classes of defect: dialog shots mis-captured as 1920-wide full
-pages (mask + background baked in), first rows sliced by an over-aggressive top crop,
-and element captures without transparent rounded corners. Full command reference in
-`SCREENSHOT_GUIDE.md` section 9.
+Before creating, replacing, or cropping screenshots, read [SCREENSHOT_GUIDE.md](SCREENSHOT_GUIDE.md)
+and prefer `scripts/render-shot.py` to ad-hoc Playwright scripts. Capture dialogs, drawers,
+and single cards as elements. Measure the top-navigation crop from the live page; never
+hard-code it. Run the guide's composition audit and review its findings, not just its exit code.
 
 Before modifying either user-manual tree, also read
 `USER_MANUAL_PAGE_STRUCTURE_GUIDE.md` completely:
@@ -121,11 +72,15 @@ After editing:
 4. Confirm each screenshot is in the language of the page that embeds it: Chinese pages use the Chinese UI, English pages use the English UI. A Chinese screenshot inside an English page is a defect.
 5. Confirm sensitive values follow the masking rules in `USER_MANUAL_PAGE_STRUCTURE_GUIDE.md`.
 6. Confirm the screenshot requirements in `SCREENSHOT_GUIDE.md`: fixed viewport, left menu kept, top navigation cropped with the DOM-measured height, dialogs and drawers **captured as elements** (image width equals the element, never the viewport), and element captures saved with **transparent rounded corners** so no mask grey shows along the image edge.
-7. Run `node scripts/check-manual-style.mjs` (user-manual style gate; see `USER_MANUAL_PAGE_STRUCTURE_GUIDE.md` §10.9 for the baseline mechanism).
-8. Run `npm run check:docs-images`.
-9. Run `npm run check:docs-profile`.
-10. Run `npm run docs:build`.
-11. Review the final Git diff and exclude unrelated files from the change.
+7. Run the [build gates](#build-gates) below and review the final Git diff; exclude unrelated files.
+
+## Build Gates
+
+Run these commands from the GitHub documentation repository:
+
+- Changes to either user-manual tree, **including text-only edits**: run `node scripts/check-manual-style.mjs` and the full documentation checks below. See `USER_MANUAL_PAGE_STRUCTURE_GUIDE.md` §10.9 for the style baseline.
+- For other documentation changes, run the full checks unless the change only edits prose and does not affect links, images, paths, navigation, or build configuration, and no more specific rule requires a build. For that exception, still run `npm run check:docs-images` and `npm run check:docs-profile`; report that the build was not run and why.
+- Full documentation checks: run `npm run check:docs-images`, then `npm run docs:build`. The build script checks source configuration, builds the site, then checks output links and configuration. Do not substitute a bare VitePress build.
 
 Do not report the task as complete if a required check fails. If a check cannot
 run because of the environment, state exactly what was not verified and why.

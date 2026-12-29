@@ -184,8 +184,8 @@ const commonTasks: CommonTask[] = [
         scenarioId: 10,
         stage: { zh: '然后配置', en: 'Configure' },
         description: {
-          zh: '把卡型、卡数、框架和启动参数固化为可复用模板。',
-          en: 'Turn the card type, card count, framework, and startup parameters into a reusable template.',
+          zh: '把模型版本、框架配置与显存测算规则准备为可匹配底座。',
+          en: 'Prepare model versions, framework configurations, and VRAM rules for automatic matching.',
         },
       },
       {
@@ -200,8 +200,8 @@ const commonTasks: CommonTask[] = [
         scenarioId: 13,
         stage: { zh: '持续运营', en: 'Operate' },
         description: {
-          zh: '管理租户配额，并关联查看设备、节点和作业占用。',
-          en: 'Manage tenant quotas and correlate device, node, and job utilization.',
+          zh: '管理租户配额，并关联查看告警事件、资源监控和客户用量。',
+          en: 'Manage tenant quotas and correlate alert events, resource monitoring, and customer usage.',
         },
       },
     ],
@@ -228,16 +228,16 @@ const commonTasks: CommonTask[] = [
         scenarioId: 13,
         stage: { zh: '验证资源', en: 'Validate' },
         description: {
-          zh: '确认节点、设备和作业监控持续上报。',
-          en: 'Confirm continuous reporting for node, device, and job monitoring.',
+          zh: '确认告警事件与资源监控（集群、节点与设备）持续上报。',
+          en: 'Confirm continuous reporting for alert events and resource monitoring.',
         },
       },
       {
         scenarioId: 10,
         stage: { zh: '准备服务', en: 'Prepare' },
         description: {
-          zh: '为后续模型部署准备可选的推理模板。',
-          en: 'Prepare inference templates for subsequent model deployments.',
+          zh: '为后续模型部署准备模型配置、框架与显存规则。',
+          en: 'Prepare model configurations, frameworks, and VRAM rules for subsequent deployments.',
         },
       },
     ],
@@ -264,8 +264,8 @@ const commonTasks: CommonTask[] = [
         scenarioId: 10,
         stage: { zh: '配置部署', en: 'Configure' },
         description: {
-          zh: '固定模型、框架、资源规格和启动参数。',
-          en: 'Define the model, framework, resource specification, and startup parameters.',
+          zh: '准备模型版本、框架配置与显存规则以供部署模板匹配。',
+          en: 'Prepare model versions, framework configurations, and VRAM rules for deployment template matching.',
         },
       },
       {
@@ -616,16 +616,16 @@ const commonTasks: CommonTask[] = [
         scenarioId: 25,
         stage: { zh: '准备运行底座', en: 'Prepare runtime' },
         description: {
-          zh: '确认镜像服务、运行镜像及文件、对象或块存储可用。',
-          en: 'Confirm image services, runtime images, and file, object, or block storage.',
+          zh: '确认镜像服务、运行镜像及对象存储组件可用。',
+          en: 'Confirm image services, runtime images, and object storage.',
         },
       },
       {
         scenarioId: 10,
-        stage: { zh: '构建模板', en: 'Build template' },
+        stage: { zh: '准备模型底座', en: 'Prepare models & VRAM' },
         description: {
-          zh: '把模型、框架、规格、端口和启动参数固化为推理模板。',
-          en: 'Combine the model, framework, specification, ports, and startup parameters into an inference template.',
+          zh: '配置模型版本、框架配置与显存测算规则，供部署模板自动匹配。',
+          en: 'Configure model versions, framework settings, and VRAM rules for automatic matching.',
         },
       },
       {
@@ -640,8 +640,8 @@ const commonTasks: CommonTask[] = [
         scenarioId: 13,
         stage: { zh: '持续运营', en: 'Operate' },
         description: {
-          zh: '核对配额、月度计量以及集群、节点、设备和作业监控。',
-          en: 'Review quotas, monthly metering, and cluster, node, device, and job monitoring.',
+          zh: '核对配额、月度计量以及告警事件、资源监控和客户用量。',
+          en: 'Review quotas, monthly metering, alert events, resource monitoring, and customer usage.',
         },
       },
     ],
@@ -812,10 +812,10 @@ const scenarios: Scenario[] = [
   {
     id: 10,
     guideSlug: 'on-prem-inference-template',
-    title: { zh: '异构卡纳管：推理模板构建', en: 'On-Prem Inference Template Building' },
+    title: { zh: '异构卡纳管：模型与显存准备', en: 'On-Prem Model & VRAM Preparation' },
     description: {
-      zh: '把推理参数沉淀为模板，让用户基于模板快速完成在线推理部署。',
-      en: 'Turn inference parameters into templates so users can quickly deploy online inference services.',
+      zh: '维护模型版本、框架配置与显存测算规则，使用户在部署模板页面自动匹配可用部署方案。',
+      en: 'Maintain model versions, framework configurations, and VRAM rules so users get matched deployment plans.',
     },
     roles: ['operator'],
     subsystems: ['on-prem'],

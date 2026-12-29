@@ -57,11 +57,11 @@ See [Templates](../../../usermanual/ai-infra-on-prem/user/model-deployment/templ
 
 The figure shows version configuration. Quantization, file source, and linked clusters must match the target environment; another model's repository ID is not a default.
 
-### 2. Maintain Inference Templates and Framework Relations
+### 2. Maintain Framework Configuration and VRAM Baselines
 
-1. Open **On-Prem > Templates > Inference Templates**, click **Create Inference Template**, choose model, version, and framework version, check the name, and save.
-2. Open details and separately inspect **Model Version Switch**, **Framework Relations**, runtime image, and bound accelerators; maintain the **Linked VRAM Factor Form** (parameters for estimating accelerator memory) when needed.
-3. Check each relation's state and the list's **Deployable / Undeployable** conclusion. A framework relation marked **Available** does not alone prove the entire template is deployable.
+1. Open **On-Prem > Templates > Frames** to review or add a framework version, configuring `KV Cache Quantization`, image and tag, `Startup commands (optional)`, and `Service Access` ports with Health check API until unavailable reasons clear and status turns `Available`.
+2. Click **VRAM Factor Configuration** in the header to open `/powerone/fast-build-v2/vram-factor-forms` and confirm **Framework Quantization**, **KV Cache VRAM per Token**, **Supported Inference Framework Parameters**, and **Accelerator tuning examples**.
+3. Verify linked models, clusters, and framework status so the target model and accelerator show as `Deployable` on user-side Templates.
 4. After checking dependencies and visibility, hand model-version, framework, and specification information to the provider and verify user-side selection and deployment through Scenario A.
 
 ## Completion Checklist
@@ -79,7 +79,7 @@ The figure shows version configuration. Quantization, file source, and linked cl
 | Symptom | Check First and Continue |
 | --- | --- |
 | Model files are not ready | Check version source, repository, and linked cluster download state in [Models](../../../usermanual/ai-infra-on-prem/operator/templates/models/#faq). |
-| Template is undeployable | Check model version, framework relation, image, accelerators, and dependencies in [Inference Templates](../../../usermanual/ai-infra-on-prem/operator/templates/inference-templates/#faq). |
+| Template is undeployable | Check model version, framework status, image, accelerators, and VRAM baselines in [Frames](../../../usermanual/ai-infra-on-prem/operator/templates/frames/#faq) and [VRAM Factor Configuration](../../../usermanual/ai-infra-on-prem/operator/templates/vram-config/#faq). |
 | No specification or instance | Verify region, quota, name, and filters in [Templates](../../../usermanual/ai-infra-on-prem/user/model-deployment/templates/) and [Instances](../../../usermanual/ai-infra-on-prem/user/model-deployment/instances/). |
 | Publication smoke test fails | Verify readiness, port, and protocol in [Instance Publication](../../../usermanual/ai-infra-on-prem/user/model-deployment/instances/#publish-model). |
 | Registered service cannot be called | Verify publication status, revision, and access scope, then follow the [Calling Guide](../model-experience-api-calling/). |

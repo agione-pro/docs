@@ -9,7 +9,6 @@ NPU means neural processing unit. Device utilization describes runtime load, not
 ## Applicable Roles
 
 - Platform Operator
-- End User reviewing authorized workload monitoring
 
 ## Before You Start
 
@@ -19,30 +18,17 @@ NPU means neural processing unit. Device utilization describes runtime load, not
 ## Entry
 
 - **Role:** Operator
-- **Menu:** On-Prem > Monitoring > Device / Node / Workload Monitoring
-- **Routes:** `/powerone/monitor/device`, `/powerone/monitor/node`, `/powerone/monitor/work`
+- **Menu:** On-Prem > Operations > Alert Events / Resource Monitoring / Customer Usage
+- **Routes:** `/powerone/monitor/events`, `/powerone/monitor/resource`, `/powerone/monitor/customer`
 
 ## Steps
 
-1. Open **Devices** and select the region, cluster, and node. The default **Common** tab shows host metrics; switch to **AI Accelerator** for device metrics. Verify only devices and fields actually returned rather than assuming the default tab lists every target card in the inventory.
+1. Open **Resource Monitoring > Overview** and filter by **All regions** and **All accelerator types** to review allocation rates, available margin, unavailable capacity, and **Cluster pressure ranking**.
+2. Switch to **Object monitoring**, choose the target cluster and node in the left **Cluster directory**, review **Capacity**, and open the **Device metrics** tab to inspect hardware telemetry alongside the node table.
+3. If cards drop or capacity saturates, open **Alert Events** to inspect the event calendar, incident duration, and bottom event table, and cross-check **Customer Usage** to pinpoint high-consumption tenants or running instances.
+4. Correlate an abnormal device metric with its node, cluster jobs, and alert events before choosing a hardware, driver, quota, or application fix.
 
-![Devices Common tab with host-metric trends](./images/devices-device-monitoring.png)
-
-The **Common** tab shows CPU, disk, and memory trends for the selected cluster, node, and time range. It does not show NPU device metrics or prove that all accelerators have been recognized.
-
-2. In **Node Monitoring**, verify that accelerator nodes are Ready and not resource constrained.
-
-![Check accelerator nodes](./images/nodes-node-statistics.png)
-
-3. In **Workload Monitoring**, review job-status totals and node utilization, then use deployment or runtime-instance details to confirm the task and resource allocation. Do not infer a per-card allocation map directly from the aggregate dashboard.
-
-![Aggregate job status and node-utilization dashboard](./images/jobs-job-monitoring.png)
-
-The image contains job and node aggregates, not a one-to-one map between physical NPU cards and individual workloads.
-
-4. Correlate an abnormal device with its node and workload before choosing a hardware, driver, quota, or application fix.
-
-Align region, cluster, node, and observation time. Devices provides a time range, but the Nodes manual does not show a time-range control, so do not require a nonexistent filter. Start with status totals and node utilization in Jobs, then inspect the individual instance. Aggregate charts alone do not prove a mapping from a physical card to a specific job.
+Align region and accelerator filters across Operations pages. `Alert Events` also offers calendar granularities (`Calendar` / `Weekdays` / `Months` / `Year`) and table date ranges; do not treat a live capacity snapshot without a time selector as historical incident evidence.
 
 ## Four-NPU Inspection Table
 
@@ -76,6 +62,6 @@ Check the results below; resolve failed items using the troubleshooting section 
 
 ## User Manual
 
-- [Device Monitoring](/usermanual/ai-infra-on-prem/operator/monitoring/devices/)
-- [Node Monitoring](/usermanual/ai-infra-on-prem/operator/monitoring/nodes/)
-- [Workload Monitoring](/usermanual/ai-infra-on-prem/operator/monitoring/jobs/)
+- [Alert Events](/usermanual/ai-infra-on-prem/operator/monitoring/events/)
+- [Resource Monitoring](/usermanual/ai-infra-on-prem/operator/monitoring/resource/)
+- [Customer Usage](/usermanual/ai-infra-on-prem/operator/monitoring/customer/)

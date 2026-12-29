@@ -1,8 +1,8 @@
 # Templates
 
 ::: info Document Information
-Version: v2.2
-Updated: 2026-11-16
+Version: v2.3
+Updated: 2026-12-18
 :::
 
 ## Feature Overview
@@ -71,7 +71,7 @@ The page displays model library, accelerators, business parameters, recommended 
 
 1. Go to `Model Deployment > Templates`.
 2. In `Model Library`, narrow the list with the author tabs, the `Search model / author / tag / accelerator` box, the sort option `Default`, or `Clear Filters`.
-3. Check each model card for the model name, parameter size, author, context length, the `Capabilities` tags, and the `Deployable` state. After you pick a card, the wizard replaces the `Model Library` list with the `Selected model: qwen3.5-0.8b 0.8B Text Generation` summary bar, so no outlined card stays on this screen.
+3. Check each model card for the model name, parameter size, author, context length, `Capabilities` tags, and `Deployable` state. After selecting both a model card and an accelerator card, the wizard displays the `Selected model: DeepSeek-R1-Distill-Qwen-7B 7.62B Text Generation` summary bar and opens the Business Parameters step.
 4. In `Accelerators`, narrow the list with the vendor tabs, then use `Expand All` or `Collapse All` to read the card groups.
 5. Check each accelerator group for the card model, memory size, the `Managed` or `Unmanaged` state, the supported precisions, and the `Peak ... TFLOPS` value.
 6. In the wizard, check the model version, the resource flavor, and the replica count. The image, port and storage fields are not shown on this screen; they belong to the custom deployment flow (`Inference Framework` with `All images`, `Exposed Ports`, `Storage Mounts`).
@@ -94,22 +94,28 @@ The page displays model library, accelerators, business parameters, recommended 
 
 #### Steps
 
-1. Check the `Selected model:` line, which repeats the model name, parameter size, and capability such as `Text Generation`.
-2. In `Business Parameters`, review each numbered parameter in turn: `1/7 Inference framework`, `2/7 Accelerator`, `3/7 Acceptance concurrency`, `4/7 Acceptance context (K)`, `5/7 Weight artifact format`, `6/7 KV cache dtype`, and `7/7 Planning headroom (%)`.
-3. Select the option that matches your workload. Each parameter row shows the resolved value next to its `Custom` entry, such as `Custom V100` and `Custom bf16`.
-4. In `Recommended Specifications`, switch between `Single Instance` and `Cluster`, and compare the available count under each tab, such as `1 available` and `0 available`. The `Multi-instance` tab is not shown on this screen.
-5. Read the `Pros` and `Notes` line for the selected tab, such as `Independent instances, automatic count` and `Each instance must fit the full model`, then compare `Actual Accelerators`, `Physical VRAM per instance`, and `Average Usage` across the candidate cards. On the captured screen that label renders as `Physical VRA…` inside its own metric box.
+1. Select a `Deployable` model card in `Model Library` and a managed accelerator (such as `V100 PCIe`) in `Accelerators`; `Selected model:` summarizes the model name, parameter count, and task type.
+2. In `Business Parameters`, complete the four numbered steps and optional `Advanced Options`:
+   - `1/4 Quantized Model Version`: Choose the weight format, such as `bf16` (`Official`).
+   - `2/4 Inference Framework`: Choose a supported engine and `Framework Version`, such as `vLLM` / `v0.8.5`.
+   - `3/4 Target Concurrency (Concurrent Requests)`: Pick a preset (`Personal Trial 1`, `Internal Pilot 4`, `Squad Daily 8`, `Team Daily 16`, `Department Daily 32`, `Department Peak 64`, `Business Launch 128`, `Production Peak 256`, `Traffic Spike 512`, `Stress Test 1000`) or specify `Custom`.
+   - `4/4 Single-Request Context`: Pick a preset window (`1K`, `4K`, `8K`, `16K`, `32K`) or adjust `Current` up to the model maximum.
+   - `Advanced Options`: Expand to adjust `KV Cache Precision` (`Framework default (auto)`, `fp8`, `fp8_e4m3`, `fp8_e5m2`) and `VRAM Safety Margin` (`10%`, `15%`, `20%`, `25%`, `30%`).
+3. Under `Recommended Specifications`, compare `Single Instance` and `Cluster` (`N available · M candidates`), review `Pros` and `Notes`, and note any inline blockers such as `Unsupported reason: Insufficient account credits.`
+4. Use `Previous`, `Reset Parameters`, or `Continue with Selected Spec` once an eligible specification is selected.
 
-The following screen shows the business parameters and the recommended specifications side by side.
+The following screen shows the 4-step business parameters alongside recommended specifications.
 
 ![Business parameters](./images/business-parameters.png)
 
-6. Confirm the resource and cost impact before the final deployment action, and deploy only after approval.
+The figure shows the 4-step Business Parameters flow alongside Recommended Specifications.
+
+5. Confirm the resource and cost impact before the final deployment action, and deploy only after approval.
 
 #### Result Validation
 
-- The right-hand list refreshes after you change a left-hand parameter, as stated by `Specification plans refresh as left-side parameters change`.
-- At least one specification card is selectable, and the chosen card is marked `Selected · Recommended`.
+- Updating any left-side parameter dynamically refreshes the candidate specifications (`Specification plans refresh as left-side parameters change`).
+- An eligible specification card can be selected and `Continue with Selected Spec` proceeds to deployment settings.
 
 #### Notes
 

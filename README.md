@@ -128,7 +128,7 @@ When adding a new scenario:
 
 ## Validation
 
-Run the documentation build before submitting changes:
+Follow the [build gates](AGENTS.md#build-gates) before submitting changes. Where a build is required, use:
 
 ```bash
 npm run docs:build

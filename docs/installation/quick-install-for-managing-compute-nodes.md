@@ -1,7 +1,7 @@
 # Install the Compute Cluster
 
-::: tip Use the install document by default
-Compute onboarding uses [Install Compute](./quick-install-with-agione-clusterd) by default. ClusterD is the Web program on the control host. See [What ClusterD Does](./clusterd-overview). Installation, upgrade, and removal are in [Install, Upgrade, and Uninstall](./clusterd/). This page is the command-line installation.
+::: tip Compute clusters only
+For Web-based compute onboarding, see [Install Compute](./quick-install-with-agione-clusterd). The CLI tools below prepare a Kubernetes compute cluster and its components; they do not install the AGIOne platform. For a new AGIOne platform, use [Install AGIOne](./clusterd-agione-best-practices).
 :::
 
 ## Introduction
@@ -9,7 +9,7 @@ Compute onboarding uses [Install Compute](./quick-install-with-agione-clusterd) 
 | Item | Content |
 |------|---------|
 | Applicable Role | Compute cluster implementation engineer, GPU / NPU node operations engineer, customer platform administrator |
-| Navigation Path | Deployment > Onboard Compute > Command-Line Install |
+| Navigation Path | Deployment > Onboard Compute > Compute Cluster CLI |
 | Function Description | Guides users through managed compute node environment preparation, package initialization, Kubernetes cluster installation, component installation, and basic validation |
 
 This document is for compute node deployment scenarios where resource planning and environment survey have already been completed. If accelerator, operating system, port, or network requirements are not confirmed yet, read [Managed Compute Node Deployment Configuration Requirements](./deployment-requirements-for-managing-compute-nodes) first.

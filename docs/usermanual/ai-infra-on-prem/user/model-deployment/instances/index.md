@@ -103,6 +103,8 @@ The form includes storage, ports, variables, and the start command. Built-in var
 
 #### Notes
 
+- If the public library lacks a needed model, click the banner **Can't find the right model? Deploy your own model** to open `Owned Model Deploy` (`/powerone/quickstart/model-service/owned-model-deploy`): pick a meta model under `Select Meta Model`, choose weight files under `Specify Owned Model Files > Object Storage` via `Select Current Path` (default container mount path `/home/`), then complete deployment plan, inference framework, specification, and exposed ports before `Confirm and Create`.
+
 ### View Basic Info and Task Configuration
 
 #### Applicable Scenarios

@@ -1,8 +1,8 @@
-# VRAM Config
+# VRAM Factor Configuration
 
 ::: info Document Information
-Version: v2.2
-Updated: 2026-11-16
+Version: v2.3
+Updated: 2026-12-18
 :::
 
 ## Feature Overview
@@ -10,47 +10,47 @@ Updated: 2026-11-16
 | Item | Content |
 | --- | --- |
 | Applicable Role | Operator |
-| Navigation Path | On-Prem > Templates > VRAM Config |
+| Navigation Path | On-Prem > Templates > Frames > VRAM Factor Configuration |
 | Page Route | `/powerone/fast-build-v2/vram-factor-forms` |
-| Managed Object | Precision specs, framework quantization configurations, model KV Token configurations, deployment profiles, dynamic expression labels, and VRAM calculation factor forms |
+| Managed Object | Precision and VRAM Overhead, Framework Quantization, KV Cache VRAM per Token, Deployment Profiles, Supported Inference Framework Parameters, and Accelerator tuning examples |
 
 #### Beginner Explanation
 
-VRAM configuration is like a capacity estimator before deployment. It estimates required VRAM from model size, precision, context length, and KV Token, avoiding finding out only after startup that the service cannot fit.
+VRAM Factor Configuration serves as the baseline repository for pre-deployment memory estimation and verified runtime parameters. It maintains precision specs, framework quantization scopes, per-token KV Cache memory tables, and measured deployment profiles alongside per-image parameter catalogs and hardware-specific tuning examples. Rather than appearing as a standalone top-level menu item, it opens from the `VRAM Factor Configuration` button in the [Frames](../frames/) header.
 
 #### Terms Quick Reference
 | Term | Description |
 | --- | --- |
 | VRAM | Accelerator memory used to store model weights, KV Cache, and intermediate computation. |
 | KV Token | Tokens related to Key/Value Cache in the inference context. |
-| Factor | Variable involved in VRAM calculation, such as parameter count, precision, concurrency, and context length. |
+| Image Parameter Catalog | A per-image list of supported inference framework parameters referenced during framework configuration and model deployment, optionally copied from an existing source image. |
+| Accelerator tuning examples | Verified runtime parameter presets tailored to hardware microarchitectures (e.g., Volta lacking native BF16 compute, Turing VRAM limits, Ascend NPU scheduling). |
 
 #### Recommended Operation Order
 
-Confirm prerequisites for precision specs, framework quantization configurations, model KV Token configurations, deployment profiles, dynamic expression labels, and VRAM calculation factor forms, follow Main Operations, run Result Validation, and continue to the next page.
+Confirm prerequisites for the target tab (`Precision and VRAM Overhead`, `Framework Quantization`, `KV Cache VRAM per Token`, `Deployment Profiles`, `Supported Inference Framework Parameters`, `Accelerator tuning examples`), follow Main Operations, run Result Validation, and return to Frames and Models.
 
 #### First-Time User Notes
 
-Confirm which tab the task involves (precision specs, framework quantization, model KV Token, deployment profiles, dynamic expression labels, or VRAM calculation factor forms), and then follow the recommended order. If fields or state differ from expectations, check prerequisites before continuing downstream.
+Open this page via `VRAM Factor Configuration` in `Frames`, identify which of the 6 tabs applies to your task, and verify field units (`byte`, `GB`, `B`) or image references before saving.
 
 ## Prerequisites
 
 1. Model parameter count, precision, context length, concurrency, and framework VRAM overhead have been clarified.
-2. Resource specifications that can be referenced by inference templates have been prepared.
-3. VRAM capacity and usable margin of different accelerator models have been confirmed.
-4. The current account has template management permissions.
+2. Usable resource specifications, framework versions, and accelerator microarchitecture details have been confirmed.
+3. The current account has template management permissions and access to `On-Prem > Templates > Frames`.
 
 ## Page Description
 
-Use this page to maintain the precision spec dictionary, framework quantization configurations, model KV Token configurations, deployment profiles, dynamic expression labels, and VRAM calculation factor forms used by VRAM estimation.
+Use this page to maintain the six baseline datasets used for VRAM estimation and framework parameter matching, opened from `VRAM Factor Configuration` at the top right of `On-Prem > Templates > Frames` (route `/powerone/fast-build-v2/vram-factor-forms`).
 
-![VRAM Estimation Config](./images/manual-vram-config.png)
+![VRAM Factor Configuration](./images/manual-vram-config.png)
 
-The page is organized into six tabs, each showing its own entry count after the tab name: `Precision Spec Dictionary`, `Framework Quantization`, `Model KV Token`, `Deployment Profiles`, `Dynamic Expression Labels`, and `VRAM Calculation Factors`. The screenshot shows the default `Precision Spec Dictionary` tab, where you maintain `Bits`, `Bytes Per Value`, and `Overhead Ratio` for each precision.
+The page is organized into six tabs, each displaying its live item count: `Precision and VRAM Overhead`, `Framework Quantization`, `KV Cache VRAM per Token`, `Deployment Profiles`, `Supported Inference Framework Parameters`, and `Accelerator tuning examples`. The screenshot shows the default `Precision and VRAM Overhead` tab with summary cards and the precision baseline table.
 
 ## Main Operations
 
-### Maintain the Precision Spec Dictionary
+### Maintain Precision and VRAM Overhead
 
 #### Applicable Scenarios
 
@@ -59,7 +59,7 @@ The page is organized into six tabs, each showing its own entry count after the 
 
 #### Steps
 
-1. Go to `On-Prem > Templates > VRAM Config` and select the `Precision Spec Dictionary` tab.
+1. Open `VRAM Factor Configuration` from [Frames](../frames/) and stay on the `Precision and VRAM Overhead` tab.
 2. To add an entry, click **"+Add Precision Spec"** at the top right to open the `Add Precision Spec` dialog. To change one, click `Edit` in the `Actions` column of the target row.
 
 ![Add Precision Spec](./images/manual-add-vram-spec.png)
@@ -95,7 +95,7 @@ The figure shows the Edit Precision Spec dialog for the example record `aqlm_2bi
 
 #### Steps
 
-1. Go to `On-Prem > Templates > VRAM Config` and switch to the `Framework Quantization` tab.
+1. Open `VRAM Factor Configuration` and switch to the `Framework Quantization` tab.
 2. To add a configuration, click **"+Add Framework Quantization"** at the top right to open the `Add Framework Quantization` dialog. To change one, click `Edit` in the `Actions` column of the target version row to open `Edit Framework Quantization`.
 
 The image shows the `Framework Quantization` tab: configurations are grouped by framework with an `N version configs` badge on the right of each group header, and each group lists `Framework Version`, `Weight Quantization`, `KV Cache Quantization`, `Updated At`, and `Actions`.
@@ -127,21 +127,21 @@ The figure shows the Edit Framework Quantization dialog for the example framewor
 - Because the framework type and version cannot be changed after creation, a misregistered version must be deleted and added again.
 - The tab provides two filter inputs, `Search framework type` and `Search framework version`, used with `Search` and `Reset`.
 
-### Maintain Model KV Token Configurations
+### Maintain KV Cache VRAM per Token
 
 #### Applicable Scenarios
 
-- Add a configuration when the estimation engine must calculate KV Cache VRAM for a model, a framework, and a KV data type dynamically.
-- Edit a configuration when the bytes per token of a recorded data type, or the applicable framework, changes.
+- Add an entry when the estimation engine needs per-token KV Cache memory data for a model, inference framework, and KV precision.
+- Edit an entry when recorded bytes per token or framework associations change.
 
 #### Steps
 
-1. Go to `On-Prem > Templates > VRAM Config` and switch to the `Model KV Token` tab.
-2. To add a configuration, click **"+ Add Model KV Token Config"** at the top right; a drawer titled `Add Model KV Token Config` slides in from the right side of the page. To change one, click `Edit` in the `Actions` column of the target row to open `Edit Model KV Token Config`.
+1. Open `VRAM Factor Configuration` and switch to the `KV Cache VRAM per Token` tab.
+2. Click **"Add KV Cache VRAM per Token"** at the top right to open the slide-over drawer, or click `Edit` in the `Actions` column on an existing row.
 
-The image shows the `Model KV Token` tab: `Model Name / UID` is the leading column, followed by `Framework Type`, `Configured Quants`, `Updated At`, and `Actions`.
+The image shows the `KV Cache VRAM per Token` tab listing `Inference Framework`, `KV Cache Precision`, `VRAM per Token (Bytes)`, `Equivalent Size`, and `Actions`.
 
-![Model KV Token Tab](./images/model-kv-token-list.png)
+![KV Cache VRAM per Token Tab](./images/model-kv-token-list.png)
 
 3. Select the target model in the model dropdown, then confirm or enter the framework type.
 4. In the single-token consumption section, enter one row per data type. Each row consists of a data-type dropdown, a numeric input, and a delete icon; use the add-row button below to configure more data types.
@@ -178,8 +178,8 @@ The figure shows the Edit Model KV Token Config drawer for the example model `SH
 
 #### Steps
 
-1. Go to `On-Prem > Templates > VRAM Config` and switch to the `Deployment Profiles` tab.
-2. Click **"+ Manual Entry"** at the top right to open the `Manually Enter Deployment Profile` dialog.
+1. Open `VRAM Factor Configuration` and switch to the `Deployment Profiles` tab.
+2. Click **"Manual Entry"** at the top right to open the `Manually Enter Deployment Profile` dialog.
 
 The image shows the empty `Deployment Profiles` tab: the filter area offers four dropdowns (`Meta Model`, `Framework Type`, `Accelerator`, and `Estimate Enabled`, all defaulting to `All`) with `Search`, `Reset`, and `More Filters` controls, and an empty list reads `No Matching Deployment Profiles` / `Adjust the filters and search again.`
 
@@ -206,85 +206,60 @@ The figure shows the Manually Enter Deployment Profile dialog with four groups: 
 - The two required estimation fields are the precondition for a profile to take effect; saving without them is blocked.
 - The fields revealed by the more-filters control are not shown in the screenshots for this page; follow the on-screen options.
 
-### Maintain Dynamic Expression Labels
+### Maintain Supported Inference Framework Parameters
 
 #### Applicable Scenarios
 
-- Maintain dynamic expression labels when an input parameter in deployment estimation (concurrency, context, reserve ratio, and similar) has no consistent display label or unit description.
-- Use the same area to update the title or description of an existing option.
+- Register or update an image parameter catalog so `Frames` and model deployments can reference supported startup/runtime flags for a specific container image.
+- Clone an existing image's parameter definitions via `Copy parameter definitions` when setting up a closely related image version.
 
 #### Steps
 
-1. Go to `On-Prem > Templates > VRAM Config` and switch to the `Dynamic Expression Labels` tab.
-2. Select the dynamic expression to maintain in the dropdown at the top of the tab. The banner below echoes both the display name and the variable name of the selection.
-3. Click **"Edit Labels"** at the top right of the tab to enter edit mode, where the header buttons become `Cancel` and **"Save"**.
+1. Open `VRAM Factor Configuration` and switch to the `Supported Inference Framework Parameters` tab. The tab subtitle notes: maintain the supported parameters by image for reference in framework configuration and model deployment.
+2. Click **"Add image parameter catalog"** at the top right to open the `Add image parameter catalog` dialog.
 
-The image shows the browse state of the `Dynamic Expression Labels` tab: the option set is identified by its display name and variable name (`Matched framework list` / `matched_framework_list`), the left column is `Editable Options` with an `N options · M missing titles` counter, `L1`/`L2` levels and `frame:`/`frameVersion:` variable rows, and the right column edits `Title` and `Title Description`, both marked `Multilingual` with a `Chinese`/`English` switch and the hint `Displayed in English`.
+![Supported Inference Framework Parameters Tab](./images/inference-framework-params-list.png)
 
-![Dynamic Expression Labels Browse State](./images/dynamic-expression-text.png)
+The figure shows the `Supported Inference Framework Parameters` tab with the `Add image parameter catalog` action and empty-state prompt `No inference parameter catalogs yet`.
 
-4. Select the option entry to change in the left column.
-5. Enter the display title in the title field and the description in the description field. Switch the language control to maintain the Chinese and English texts separately.
-6. Save the change, or click cancel to discard it.
-
-The image shows the edit state of the same tab: `Title` and `Title Description` become editable inputs and the header button **"Edit Labels"** is replaced by `Cancel` and **"Save"**.
-
-![Dynamic Expression Labels Edit State](./images/edit-dynamic-expression-text.png)
+3. Enter the target `Image reference` in the dialog.
+4. Optionally enable `Copy parameter definitions` and select a template image under `Select a source image (optional)`.
+5. Verify the image reference and source selection, then click **"Save"** (or **"Cancel"** to discard).
 
 #### Result Validation
 
-- After saving, the entry in the left column no longer shows `Missing title`, and the missing-title count in `N options · M missing titles` decreases.
-- The Chinese and English texts take effect independently after you switch the language control.
-- The expression dropdown and the variable name in the banner stay unchanged.
+- The tab counter increments and the new image parameter catalog row renders in the table.
+- Downstream `Frames` and model deployment views can inspect the registered parameter catalog.
 
 #### Notes
 
-- This tab maintains display text only. It does not change the calculation logic or the variable names of the expression.
-- Entries without a title fall back to `Missing title` on the user side, so check the missing-title counter before releasing.
-- Whether this tab supports adding or deleting option entries is not shown in the screenshots for this page; follow the entries actually offered on the page.
+- Verify that the `Image reference` matches your image registry catalog cleanly, without embedding credentials, and review any copied parameters for version deprecation.
 
-### Maintain VRAM Calculation Factor Forms
+### Inspect Accelerator Tuning Examples
 
 #### Applicable Scenarios
 
-- Add a factor form when the user-side deployment flow must collect the inputs needed for VRAM estimation.
-- Open the details page from the list when you need to verify the factors and values of a form.
+- Reference verified hardware-specific launch and runtime parameters addressing microarchitecture constraints (such as Volta lacking native BF16 compute, Turing VRAM limits, or Ascend NPU scheduling) when associating frameworks or models.
 
 #### Steps
 
-1. Go to `On-Prem > Templates > VRAM Config` and switch to the `VRAM Calculation Factors` tab.
-2. To add a form, click **"+Add Form"** at the top right; the page navigates to the `Add VRAM Estimation Config` full-page form. To review one, click `View` in the `Actions` column of the target row to open `VRAM Estimation Config Details`.
+1. Open `VRAM Factor Configuration` and switch to the `Accelerator tuning examples` tab.
+2. Filter the catalog using `Hardware vendor:` (`All Vendors`, `NVIDIA`, `华为昇腾`) and `Inference framework:` (`All Frameworks`).
 
-The image shows the `VRAM Calculation Factors` tab: the list columns are `Form Name` (with a numeric ID under each name), `Factors`, `Linked Templates`, `Updated At`, and `Actions`, and the action column offers `View` and `Delete`.
+![Accelerator tuning examples Tab](./images/accelerator-tuning-examples.png)
 
-![VRAM Calculation Factors Tab](./images/vram-factor-forms-list.png)
+The figure shows the `Accelerator tuning examples` tab with hardware vendor and inference framework filters and the match summary counter (`Matched N tuning configurations · M parameters`).
 
-3. In the `Business Parameters` group of the full-page form, enter the `Form Name` (placeholder `Enter VRAM estimation config name`); the group note reads `Estimate VRAM needs by deployment purpose and framework version.`
-4. Maintain factors in the `User Step 2 Preview` area: add a factor group with **"+ Add Factor"**, adjust a factor with the gear icon on its step card (for example `1/1 Business Param 1`), and fill the `Parameter description` field.
-5. Provide candidate values for a factor by maintaining its option entries (for example `Option 1`) and their `Description` fields, and add more options with **"+ Add Option"**. The `Chinese` / `English` / `Spanish` switch at the top right of the preview area changes the preview language.
-6. Check the preview, then click save at the top right of the page. To discard the form, click cancel or the back icon at the top left.
-
-The image shows the `Add VRAM Estimation Config` page: the `Business Parameters` group, the `User Step 2 Preview` area, **"+ Add Option"**, and **"+ Add Factor"** are arranged from top to bottom, and the page header offers `Cancel` and **"Save"**.
-
-![Add VRAM Estimation Config](./images/add-vram-estimation-config-form.png)
-
-7. On the details page, click **"Edit"** at the top right to return to the same form. When a form is no longer used, go back to the list and click `Delete` in the `Actions` column of the target row, then complete the confirmation shown on the page.
-
-The image shows the `VRAM Estimation Config Details` page: factors are shown as `N/7` step cards titled `Inference framework`, `Accelerator`, `Acceptance concurrency`, `Acceptance context (K)`, `Weight artifact format`, and `KV cache dtype`, and each card shows the selected candidate together with a `Custom` value.
-
-![VRAM Estimation Config Details](./images/vram-estimation-config-detail.png)
+3. Review the matched configuration count and suggested parameters; click `Clear filters` if filters return no results.
+4. Prefill or adapt relevant parameters on new framework associations and validate them on target hardware.
 
 #### Result Validation
 
-- The new form appears as a row in the list, its `Factors` value matches the number of step cards on the details page, and the `Linked Templates` column shows the number of linked templates.
-- Every step on the details page echoes the selected candidate or the custom value that was saved.
-- After deletion, confirm in the list and in the tab count that the form is no longer present (the post-deletion view is not shown in this page's screenshots; follow what the page shows).
+- Changing `Hardware vendor:` or `Inference framework:` filters dynamically updates the matched tuning count and parameter totals.
 
 #### Notes
 
-- A factor form decides what the user must fill in step two of deployment. A change affects the estimation entry of every linked template, so verify the preview before saving.
-- The factor titles on the details page are English text. Cross-check them against the dynamic expression labels so that one parameter does not end up with two different wordings.
-- Do not delete a form that is still linked to an inference template; unlink it or switch to a replacement first. The deletion confirmation dialog is not shown in the screenshots for this page, so follow the on-screen prompt.
+- Tuning examples serve as verified starting baselines and should still be validated against live cluster drivers and model quantization settings.
 
 ## Parameter Quick Reference
 
@@ -294,48 +269,49 @@ Query controls are grouped by their documented page area. Grouped rows are not n
 
 | Field Name | Required | Field Type | Example | Description |
 | --- | --- | --- | --- | --- |
-| Search precision name | — | — | — | - Use `Search precision name` with `Search` and `Reset` to locate a record, and use the page controls with `10/page` at the bottom right to paginate. |
-| Search framework type / Search framework version | — | — | — | - The tab provides two filter inputs, `Search framework type` and `Search framework version`, used with `Search` and `Reset`. |
-| Model Name / Framework Type / Quantization Method | — | — | — | - The tab filters by `Model Name`, `Framework Type`, and `Quantization Method`, used with `Search` and `Reset` to locate a record. |
-| Meta Model / Framework Type / Accelerator / Estimate Enabled | — | — | — | The image shows the empty `Deployment Profiles` tab: the filter area offers four dropdowns (`Meta Model`, `Framework Type`, `Accelerator`, and `Estimate Enabled`, all defaulting to `All`) with `Search`, `Reset`, and `More Filters` controls, and an empty list reads `No Matching Deployment Profiles` / `Adjust the filters and search again.` |
+| Search precision name | — | — | — | Use `Search precision name` with `Search` and `Reset` on `Precision and VRAM Overhead`, with `10 / page` pagination. |
+| Search framework type / Search framework version | — | — | — | Two filter inputs on `Framework Quantization`, paired with `Search` and `Reset`. |
+| Inference Framework / KV Cache Precision | — | — | — | Filter or paginate entries on `KV Cache VRAM per Token`. |
+| Meta Model / Framework Type / Accelerator / Estimate Enabled | — | — | — | Four dropdown filters (defaulting to `All`) with `More Filters` on `Deployment Profiles`; empty lists read `No Matching Deployment Profiles`. |
+| Hardware vendor / Inference framework | — | Tag filters | `NVIDIA` / `华为昇腾` | Filters `Accelerator tuning examples` by vendor (`All Vendors`, `NVIDIA`, `华为昇腾`) and inference framework, with `Clear filters`. |
 
 ### Existing Fields
 
 | Field Name | Required | Field Type | Example | Description |
 | --- | --- | --- | --- | --- |
-| `Precision Name` | Not marked in dialog | Text | `bf16` | Identifier of an entry on the `Precision Spec Dictionary` tab; placeholder is `e.g. fp16`. |
+| `Precision Name` | Not marked in dialog | Text | `bf16` | Identifier of an entry on `Precision and VRAM Overhead`; placeholder is `e.g. fp16`. |
 | `Bits` | Not marked in dialog | Number (stepper) | `16` | Bit width of the precision; the summary card reports `Bit Range` `1 - 32`. |
 | `Bytes Per Value` | Not marked in dialog | Number (stepper) | `2` | Bytes occupied by one parameter value; the summary card reports `Bytes Range` `0.125 - 4`. |
 | `Overhead Ratio` | Not marked in dialog | Number (stepper) | `1` | Extra overhead multiplier applied to static weight VRAM; default `1`. |
-| `Framework Type` | Not marked in dialog | Text | `llama.cpp` | Grouping key on the `Framework Quantization` tab; placeholder is `e.g. vllm`, and the field is read-only in the edit dialog. |
-| `Framework Version` | Not marked in dialog | Text | `default` | Together with `Framework Type` it identifies one configuration; its label carries an information icon and it is read-only when editing. |
-| `Weight Quantization` | Not marked in dialog | Multi-select dropdown | `gguf_q4_k_m` | Weight-side quantization methods supported by that framework version; placeholder is `Select weight quantization`. |
-| `KV Cache Quantization` | Not marked in dialog | Multi-select dropdown | `f16` | KV Cache-side quantization methods supported by that framework version; placeholder is `Select KV Cache quantization`. |
-| `Model Name` | Required | Dropdown selection | `Qwen3.5-0.8B` | First field of the model KV Token drawer on the `Model KV Token` tab; placeholder is `Select model`. |
-| `Single Token Cost Config` | Required | List of data-type rows | `fp16` = `12288` | One row per data type, measured in byte, with **"+ Add dtype Config"** below. |
-| `Meta Model ID` | Required | Text | `qwen/qwen3.5-9b` | One of the matching dimensions of a manually entered deployment profile; the example is a placeholder. |
-| `Deployment Mode` | Required | Dropdown selection | `Single Instance` | Forms the matching dimensions together with the meta model, framework, and accelerator. |
-| `Accelerator ID` | Required | Text | `accelerator-h20-96gb` | Accelerator the profile matches; the example is a placeholder. |
-| `Estimated Runtime Overhead per Accelerator` | Required | Number (`GB`) | — | One of the two fields that take part in VRAM estimation. |
-| `Effective Single-Token KV Cache Bytes Across Accelerators` | Required | Number (`B`) | — | The other field that takes part in VRAM estimation. |
-| `Form Name` | Not marked on page | Text | — | Name field of the full-page form opened from the `VRAM Calculation Factors` tab; placeholder is `Enter VRAM estimation config name`. |
-| Factor / option | Not marked on page | Grouped configuration | `7` | Factors and candidate options are maintained in `User Step 2 Preview`; the list shows the count in `Factors`. |
+| `Framework Type` | Not marked in dialog | Text | `llama.cpp` | Grouping key on `Framework Quantization`; placeholder is `e.g. vllm`, read-only when editing. |
+| `Framework Version` | Not marked in dialog | Text | `default` | Combined with `Framework Type` to identify one config; read-only when editing. |
+| `Weight Quantization` | Not marked in dialog | Multi-select dropdown | `gguf_q4_k_m` | Weight-side quantization methods supported by that framework version. |
+| `KV Cache Quantization` | Not marked in dialog | Multi-select dropdown | `f16` | KV Cache-side quantization methods supported by that framework version. |
+| `Inference Framework` / `KV Cache Precision` | Required | Dropdown / text | `fp16` | Framework and KV Cache precision identifiers on `KV Cache VRAM per Token`. |
+| `VRAM per Token (Bytes)` | Required | Number (byte) | `12288` | Single-token KV Cache consumption per precision, measured in bytes. |
+| `Meta Model ID` | Required | Text | `qwen/qwen3.5-9b` | Matching dimension for a manually entered deployment profile. |
+| `Deployment Mode` | Required | Dropdown selection | `Single Instance` | Matching dimension alongside meta model, framework, and accelerator. |
+| `Accelerator ID` | Required | Text | `accelerator-h20-96gb` | Accelerator identifier matched by the deployment profile. |
+| `Estimated Runtime Overhead per Accelerator` | Required | Number (`GB`) | — | One of the two required VRAM estimation inputs (`GB`). |
+| `Effective Single-Token KV Cache Bytes Across Accelerators` | Required | Number (`B`) | — | The other required VRAM estimation input (`B`). |
+| `Image reference` | Required | Text | `<image-reference>` | Inference image reference configured inside `Add image parameter catalog`. |
+| `Select a source image (optional)` | No | Dropdown select | — | Existing image whose parameter definitions are cloned under `Copy parameter definitions`. |
 
 ## Pitfalls
 
-- Single-token consumption displays byte; the two deployment-profile estimation fields display `GB` and `B`. Check each field's unit before entering values across tabs.
-- Wrong bits or bytes per value in a precision spec push every estimation that references it in the same direction.
-- The framework type and framework version cannot be changed after a quantization configuration is created, so a misregistered version must be deleted and added again.
-- A VRAM factor form defines what the user must fill in step two of deployment, so a change affects every linked template.
+- `KV Cache VRAM per Token` uses `byte` units, whereas `Deployment Profiles` uses `GB` and `B`; verify each unit carefully across tabs.
+- Wrong bits or bytes per value in `Precision and VRAM Overhead` skew every estimation referencing that precision.
+- Framework type and version cannot be changed after a quantization configuration is created; misregistered versions must be deleted and recreated.
+- After cloning parameters via `Select a source image (optional)`, audit flags against the target image's actual engine version before use.
 
 ## Result Validation
 
 | Check Item | Success Signal | If Abnormal |
 | --- | --- | --- |
-| Page entry | VRAM Config opens with the target operation entry | Check Operator permission and whether the menu is available |
-| Object record | The target record is visible in the list, drawer, or full-page details of its tab, and the tab count matches the total in the footer | Reset filters and verify the name, the tab it belongs to, and the creation result |
-| State result | State after creation or change matches the page message | Check operation feedback, dependency state, and latest update time |
-| Downstream use | A downstream page can select or associate the target | Return to prerequisites and check enabled state, ownership, and visibility |
+| Page entry | Opens via `VRAM Factor Configuration` in `Frames` and shows all 6 tabs | Check Operator permission and route `/powerone/fast-build-v2/vram-factor-forms` |
+| Object record | Target records appear in each tab's table, drawer, or dialog, and counts synchronize with tab badges | Reset filters and verify tab scope |
+| State result | State after creation or change matches page feedback | Check operation feedback, dependency state, and latest update time |
+| Downstream use | `Frames` and model deployments resolve matching quantization and parameter catalogs | Return to prerequisites and verify image references and framework versions |
 
 ## FAQ
 
@@ -379,7 +355,7 @@ Deletion fails or the page reports that associated objects still exist.
 
 **Symptom:**
 
-The page opens, but the expected precision spec, framework quantization configuration, model KV Token configuration, deployment profile, dynamic expression label, or VRAM calculation factor form is missing.
+The page opens, but the expected `Precision and VRAM Overhead`, `Framework Quantization`, `KV Cache VRAM per Token`, `Deployment Profiles`, `Supported Inference Framework Parameters`, or `Accelerator tuning examples` entry is missing.
 
 **Possible Causes:**
 
@@ -415,7 +391,7 @@ The create, register, or maintain entry is hidden or disabled.
 
 **Symptom:**
 
-The current page is normal, but a downstream page cannot select or associate the precision spec, framework quantization configuration, model KV Token configuration, or VRAM factor form.
+The current page is normal, but a downstream page cannot select or associate precision specs, framework quantization configurations, KV Cache VRAM per Token baselines, or supported framework parameter catalogs.
 
 **Possible Causes:**
 
@@ -432,10 +408,10 @@ The current page is normal, but a downstream page cannot select or associate the
 ## Notes
 
 - VRAM estimation is a recommendation and validation basis. It does not replace real stress testing.
-- Before modifying a precision spec, a quantization configuration, or a factor form, confirm the impact scope on templates and user creation flows that use them.
+- Before modifying precision specs, quantization configurations, or parameter catalogs, confirm the impact scope on `Frames` and model deployment flows.
 
 ## Next Steps
 
-1. Reference VRAM estimation rules in inference templates.
-2. Verify VRAM estimation results with small, medium, and large models.
-3. Continuously calibrate precision definitions and safety margins based on online failure cases.
+1. Consume quantization ranges and parameter catalogs on [Frames](../frames/).
+2. Verify VRAM estimation results with small, medium, and large models during user deployment.
+3. Continuously calibrate precision baselines and accelerator tuning examples based on live deployments.

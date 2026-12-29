@@ -9,26 +9,28 @@ next: true
 
 ## 文档目录
 
-先完成 [部署综述](./agione-deployment-requirements)，再按下面两条主线阅读。安装 AGIOne 和纳管算力都默认使用安装文档。
+先完成 [部署综述](./agione-deployment-requirements)，再按实际任务阅读。AGIOne 新部署统一使用下面的 ClusterD 图形化安装路径。
 
 | 文档 | 说明 |
 | --- | --- |
 | [部署综述](./agione-deployment-requirements) | 部署形态、资源和网络规划 |
 
-### 安装 AGIOne
+### 图形化安装 AGIOne
 
 | 文档 | 说明 |
 | --- | --- |
-| [安装 AGIOne](./clusterd-agione-best-practices) | 用网页向导完成 AGIOne 安装、预检和验收 |
+| [使用 ClusterD 安装 AGIOne](./clusterd-agione-best-practices) | AGIOne 新部署唯一支持的路径：使用网页向导完成安装、预检和验收 |
 
-命令行安装将停用。仍使用 `./agione` 的环境见下面四篇：
+### 历史命令行参考
+
+生产下载页已不再提供 AGIOne 命令行安装器。下面文档不适用于新部署，仅供已经使用 `./agione` 的既有环境进行维护或查阅历史配置。
 
 | 文档 | 说明 |
 | --- | --- |
-| [安装前预检](./agione-precheck-environment-check) | 执行 `./agione quick` 或 `./agione install` 前的环境检查 |
-| [单节点安装](./agione-quick-install) | 单台主机上的命令行安装与交付交接 |
-| [多节点安装](./agione-multi-node-install) | host-mode 多节点命令行安装 |
-| [配置字段](./agione-install-config-reference) | `/root/agione-install.yml` 字段说明 |
+| [安装前预检](./agione-precheck-environment-check) | 既有 `./agione` 环境的历史安装前检查 |
+| [单节点安装](./agione-quick-install) | 既有环境的单节点命令行安装参考 |
+| [多节点安装](./agione-multi-node-install) | 既有环境的 host-mode 多节点参考 |
+| [配置字段](./agione-install-config-reference) | 既有环境的 `/root/agione-install.yml` 字段参考 |
 
 ### 纳管算力
 
@@ -36,7 +38,7 @@ next: true
 | --- | --- |
 | [纳管前准备](./deployment-requirements-for-managing-compute-nodes) | 加速卡、操作系统、资源和网络是否具备纳管条件 |
 | [安装算力](./quick-install-with-agione-clusterd) | 用网页纳管 GPU / NPU 节点并激活组件 |
-| [命令行安装](./quick-install-for-managing-compute-nodes) | 用命令行安装算力集群并完成基础验证 |
+| [算力集群命令行](./quick-install-for-managing-compute-nodes) | 准备 Kubernetes 算力集群及其组件，不用于安装 AGIOne 平台 |
 
 ### 部署后配置
 

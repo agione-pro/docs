@@ -9,6 +9,8 @@ ClusterD 是用于部署和管理 AGIOne 环境的图形化控制与编排工具
 
 ClusterD 不是 AGIOne 业务平台本身，而是帮助安装人员把 AGIOne 交付到一台或多台目标节点上的控制层。
 
+AGIOne 新部署统一使用 ClusterD，这是当前唯一支持的安装路径。生产下载页按 x86 和 ARM 架构分别提供 ClusterD 轻量包和完整包，不再提供 AGIOne 命令行安装器。
+
 ## ClusterD 的定位
 
 | 问题 | 通俗说明 |

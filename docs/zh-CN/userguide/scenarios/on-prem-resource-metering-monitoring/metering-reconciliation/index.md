@@ -18,7 +18,7 @@ credits 是平台记账点数，规格额度消耗以小时计量；对账时应
 
 ## 操作步骤
 
-1. 进入[用量限制](../../../../usermanual/ai-infra-on-prem/operator/quotas-metering/usage-limits/)，选择目标地域和租户，展开资源配额与规格额度；在只读充值/消费明细中追溯规格额度来源和消耗。资源配额看数量，规格额度看小时，不混用。
+1. 进入[用量限制](../../../../usermanual/ai-infra-on-prem/operator/quotas-metering/usage-limits/)，选择目标租户，展开查看 `资源配额`（CPU、内存、加速卡数量上限）与 `credits`（客户可用余额、上月花费与本月已花费）当前状态。
 
 2. 进入[月度计量](../../../../usermanual/ai-infra-on-prem/operator/quotas-metering/monthly-usage/)，选择同一租户和账期，核对资源类型、规格和汇总用量。
 
@@ -30,7 +30,7 @@ credits 是平台记账点数，规格额度消耗以小时计量；对账时应
 
 ![将汇总用量追溯到计量明细页签](./images/monthly-usage-columns.png)
 
-4. 对照设备、节点和作业监控中的运行时间及规格，确认停止时间、卡数和计量单位一致。
+4. 对照[资源监控](../../../../usermanual/ai-infra-on-prem/operator/monitoring/resource/)与[告警事件](../../../../usermanual/ai-infra-on-prem/operator/monitoring/events/)中节点与作业的运行时间及规格，确认停止时间、卡数和计量单位一致。
 
 5. 需要获批的离线核对时，在相同筛选范围内使用 **明细下载** 下载明细。只读核对不要点击 **生成用量**，该操作会改写计量数据。导出文件应在受控范围内保存，并记录本次选择的租户、地域或可用区、资源类型和时间范围。
 

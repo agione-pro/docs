@@ -90,10 +90,10 @@ For example, if you use ModelScope, search for the target model on ModelScope an
 3. Select the accelerator available in the target environment. For an `Ascend 910B` deployment, select `Ascend 910B`; select a different accelerator only when the framework, image, and resource specifications have been validated for it.
 4. Click `Confirm` to save the framework relation.
 5. Leave `Extra Parameters` unchanged during the basic validation. Use professional performance tuning before changing these parameters.
-6. Change the framework status to `Available`.
-7. Save the template and confirm that it appears successfully in the inference-template list.
+6. Confirm the framework version status is `Available` (with no unavailable reasons) and compatible with the model version and accelerator; open `VRAM Factor Configuration` from the header when tuning VRAM or image parameter catalogs.
+7. Save the configuration and confirm that the target model is `Deployable` under user-side `Templates`.
 
-![Verify that the inference template is available](../../usermanual/ai-infra-on-prem/operator/templates/inference-templates/images/manual-inference-templates.png)
+![Confirm that the framework version is available](../../usermanual/ai-infra-on-prem/operator/templates/frames/images/manual-frames.png)
 
 **Success criteria:** the template references the intended model version, framework, VRAM factor, and accelerator relation; the framework status is `Available`, and the template can be selected for deployment.
 
@@ -223,9 +223,9 @@ Record the following without including secrets:
 ## Related Documentation
 
 - [Model Configuration](/usermanual/ai-infra-on-prem/operator/templates/models/)
-- [Inference Templates](/usermanual/ai-infra-on-prem/operator/templates/inference-templates/)
+- [Frames](/usermanual/ai-infra-on-prem/operator/templates/frames/)
+- [VRAM Factor Configuration](/usermanual/ai-infra-on-prem/operator/templates/vram-config/)
 - [Deployment Templates](/usermanual/ai-infra-on-prem/user/model-deployment/templates/)
-- [Model Instances](/usermanual/ai-infra-on-prem/user/model-deployment/instances/)
 - [Model Instances](/usermanual/ai-infra-on-prem/user/model-deployment/instances/)
 - [My Models](/usermanual/model-services/user/studio/my-models/)
 - [Model Experience and API Calling](/userguide/scenarios/model-experience-api-calling/)

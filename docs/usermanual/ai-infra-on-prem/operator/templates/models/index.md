@@ -1,8 +1,8 @@
 # Models
 
 ::: info Document Information
-Version: v2.2
-Updated: 2026-11-16
+Version: v2.3
+Updated: 2026-12-18
 :::
 
 ## Feature Overview
@@ -54,13 +54,18 @@ The left panel groups models by `Model author` with a per-author count, the `Mod
 
 #### Applicable Scenarios
 
-Use the **"Add model"** entry at the top right of the page to create a model template that inference templates can reference. The wizard runs in three steps: `Select Meta Model`, `Configure model information`, and `Configure model version information`.
+Use the **"Add model"** entry at the top right to open **Select Model Onboarding Method** (`/powerone/fast-build-v2/models/create`), which provides two paths:
+
+- **Platform Curated Models** (`Out of the Box`): click **Select Curated Models** to open `/powerone/fast-build-v2/models/templates`, select open-source curated models, and click **Import selected examples**.
+- **Custom Bespoke Model** (`Flexible Customization`): click **Start Custom Build** to run the three-step wizard (`Select Meta Model`, `Configure model information`, and `Configure model version information`).
 
 #### Steps
 
 1. Go to `On-Prem > Templates > Models` and confirm on the `Public models` or `Private models` tab that the target model is not configured yet.
-2. Click **"Add model"** at the top right to open the three-step wizard titled `New Model`.
-3. In Step 1 `Select Meta Model`, narrow the candidates with the `Model author` list or the `Search model name / UID / series` box (with **"Search"** and **"Refresh"**), check the card tags such as `Multimodal`, `Text`, `Speech`, `Image`, and `Video` together with the `Context`, `Input`, and `Output` values, and click **"Next"**.
+2. Click **"Add model"** at the top right to open **Select Model Onboarding Method**:
+   - To adopt curated open-source baselines, click **Select Curated Models**, select target cards, click **Import selected examples**, and review repository source and linked clusters.
+   - To configure a private model or custom meta-model mapping, click **Start Custom Build** to enter the three-step wizard.
+3. In Step 1 `Select Meta Model` of the wizard, narrow the candidates with the `Model author` list or the `Search model name / UID / series` box (with **"Search"** and **"Refresh"**), check the card tags such as `Multimodal`, `Text`, `Speech`, `Image`, and `Video` together with the `Context`, `Input`, and `Output` values, and click **"Next"**.
 
 Step 1 is shown below: the left panel groups meta-models by author with a per-author count, and the card grid on the right lists candidates with their capability tags.
 
@@ -317,6 +322,6 @@ A record exists after submission, but its state is unexpected.
 
 ## Next Steps
 
-1. Go to [Frames](../frames/) to maintain frameworks available for the model.
-2. Go to [Inference Templates](../inference-templates/) to establish relationships among model, framework, specification, and parameters.
-3. Go to [VRAM Config](../vram-config/) to calibrate KV Token, quantization, and dynamic expressions.
+1. Go to [Frames](../frames/) to maintain frameworks and open VRAM configuration.
+2. Go to [VRAM Config](../vram-config/) to calibrate precision overheads, framework quantization, KV Token costs, and deployment profiles.
+3. Open user-side [Templates](../../../user/model-deployment/templates/) to confirm the model appears as deployable.

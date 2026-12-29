@@ -2,13 +2,13 @@
 
 ## Introduction
 
-Use this guide to request deployment resources and define acceptance criteria. **For new deployments, [install AGIOne using ClusterD](./clusterd-agione-best-practices).** The command-line guides remain available for existing deployments. Do not apply their node roles, disk requirements, or middleware settings to ClusterD.
+Use this guide to request deployment resources and define acceptance criteria. **For new deployments, [install AGIOne using ClusterD](./clusterd-agione-best-practices), the only supported installation path.** The command-line guides remain available only as historical references for existing deployments. Do not apply their node roles, disk requirements, or middleware settings to ClusterD.
 
 ## Reading Path
 
 | Stage | Decision | What to prepare |
 | --- | --- | --- |
-| 1. Choose a topology | How many AGIOne nodes do you need? Must services remain available if a node fails? | Select single-node, primary/standby, or enterprise high availability |
+| 1. Choose a topology | How many AGIOne nodes do you need? Must services remain available if a node fails? | Select single-node, primary/standby, or multi-node |
 | 2. Request resources | Will ClusterD share a host with AGIOne? What disks do the target nodes have? | Inventory the hosts, disks, and available capacity |
 | 3. Plan access and package sources | How will installers, nodes, and users connect? Will installation be online or offline? | Record SSH settings, networks, endpoints, certificates, and release packages |
 | 4. Install and verify | Are you installing the platform, onboarding compute nodes, or configuring an installed platform? | Open the corresponding guide below |
@@ -35,13 +35,13 @@ Installing the AGIOne platform and onboarding compute nodes are separate tasks. 
 
 ## 2. Choose an AGIOne Topology
 
-Public cloud, private cloud, and IDC describe **where your hosts run**. Single-node, primary/standby, and enterprise high availability describe **how ClusterD deploys AGIOne**. Running on public cloud does not require a managed database or automatically provide high availability.
+Public cloud, private cloud, and IDC describe **where your hosts run**. Single-node, primary/standby, and multi-node describe **how ClusterD deploys AGIOne**. Running on public cloud does not require a managed database or automatically provide high availability.
 
 | Wizard topology | AGIOne target nodes | Use and limitations |
 | --- | --- | --- |
-| All in One (single node) | 1 | PoC, demo, or functional testing. Platform services and middleware share one machine; a host failure affects the entire deployment. |
-| Primary/standby | 2 | For deployments that need a standby database and can accept controlled manual failover. The control plane is still a single point of failure; this is not full-stack HA. |
-| Enterprise high availability | At least 3 | For production deployments that need to limit the impact of a node failure. The current deployment plan uses three control-plane nodes for 3–4 targets and five for 5 or more; confirm in the wizard preview. |
+| All in One | 1 | PoC, demo, or functional testing. Platform services and middleware share one machine; a host failure affects the entire deployment. |
+| Primary/Standby | 2 | For deployments that need a standby database and can accept controlled manual failover. The control plane is still a single point of failure; this is not full-stack HA. |
+| Multi-node deployment (3+ nodes) | At least 3 | For production deployments that need to limit the impact of a node failure. The current deployment plan uses three control-plane nodes for 3–4 targets and five for 5 or more; confirm in the wizard preview. |
 
 Availability also depends on failure domains, remaining capacity, storage, ingress, and failover. Verify service availability after a node failure on the release being delivered rather than promising availability based on node count alone.
 
@@ -52,10 +52,10 @@ Availability also depends on failure domains, remaining capacity, storage, ingre
 | OS and architecture | Ubuntu 22.04; select a published ClusterD package for the control host's x86_64 or ARM64 architecture | Ubuntu 22.04; use the same CPU architecture across the cluster and obtain matching deployment assets |
 | CPU / memory | Allow headroom for the control service, extraction, and asset processing. Include the target-node workload when sharing a host. | For production delivery, request **16 vCPUs / 32 GiB** per target node; the selected services and replicas must still pass scheduling capacity checks. |
 | System and release storage | Budget for the downloaded archive, extracted files, ClusterD data, and offline assets | Reserve space for the OS, system logs, and temporary deployment files separately from AGIOne data |
-| AGIOne data storage | Not needed on a control-only host; required if it also serves as a target node | At least **160 GiB** per node for a standard fresh install: total capacity for an empty device, or free capacity for an existing filesystem |
+| AGIOne data storage | Not needed on a control-only host; required if it also serves as a target node | At least **160 GiB** per node for a standard fresh install: total capacity for a dedicated device, or free capacity for an existing filesystem |
 | Access | Installing ClusterD requires root or sudo | Prepare each node's unique name, private IP, SSH port, account, and authentication method. The account must be able to elevate privileges as required for installation. |
 
-**Production request baseline: 16 vCPUs / 32 GiB per target node.** Precheck also evaluates CPU, memory, and Pod scheduling capacity for the selected topology and service replicas. Allow room for data growth, request load, and failover. The [single-node offline installation example](./clusterd-agione-best-practices) uses this baseline together with a 100 GiB system disk and a 200 GiB dedicated empty disk; the actual delivery must still pass the release-specific precheck.
+**Production request baseline: 16 vCPUs / 32 GiB per target node.** Precheck also evaluates CPU, memory, and Pod scheduling capacity for the selected topology and service replicas. Allow room for data growth, request load, and failover. The [single-node offline installation example](./clusterd-agione-best-practices) uses a low-resource lab and an existing filesystem to validate the workflow, not production sizing. Each deployment must still pass the precheck for its release.
 
 ## 4. Plan Storage
 
@@ -63,8 +63,8 @@ Availability also depends on failure domains, remaining capacity, storage, ingre
 
 | Option | What to prepare | What to watch for |
 | --- | --- | --- |
-| Initialize a dedicated empty disk | An eligible whole disk on each node with at least **160 GiB total capacity** | Not a partition or the system disk. It must have no existing data, partitions, filesystem, or mount. Check each device before authorizing initialization. |
-| Reuse an existing filesystem | An eligible mounted filesystem on each node with at least **160 GiB free**, and a dedicated directory for AGIOne | For example, reuse a data disk mounted at `/data`. Do not initialize it as an empty disk or assess it using only its advertised capacity. |
+| Initialize a dedicated data device | An eligible whole disk on each node with at least **160 GiB total capacity**. Prefer a blank disk. | Do not use a partition, system disk, or device in active use. If the wizard marks a device **Auto-clean eligible**, check the disk and obtain authorization before allowing it to clear existing signatures or partitions. |
+| Reuse an existing filesystem | Check the mounted filesystem that backs `/var/lib/agione/local-path` on each node; it needs at least **160 GiB free** | Reuse does not automatically select a disk mounted at `/data`. Verify the actual mount source and free capacity, and do not initialize a device that holds data. |
 | Log storage | Plan either local archiving or NFS shared archiving separately | Selecting a data disk does not move logs automatically. For NFS, confirm the archive node can mount and write to the export. |
 
 Prefer storage separate from the system disk. On a shared host, budget separately for ClusterD and AGIOne data. Verify the actual mount source after installation.
@@ -77,7 +77,7 @@ For a standard offline deployment, precheck evaluates the **filesystem containin
 
 - **Offline installation**: Obtain the offline assets and matching manifest for the target architecture and release. For a disconnected environment, transfer the package, trusted SHA-256 checksum, and system dependencies ahead of time. Use [Install AGIOne](./clusterd-agione-best-practices) to verify the outer archive and internal files, then confirm that offline assets are ready in the wizard.
 - **Online installation**: First verify release-source connectivity and availability of assets for the target architecture in the wizard. Browser internet access does not prove that the control host or target nodes can fetch the assets.
-- **Middleware**: The recommended ClusterD path deploys middleware supplied with the release according to the selected topology. It does not require Alibaba Cloud or Huawei Cloud managed services. The On-Cloud service group is not a managed middleware option. Do not treat a reachable external database or another replacement product as a supported configuration.
+- **Middleware**: ClusterD deploys the middleware supplied with the release according to the selected topology. It does not require Alibaba Cloud or Huawei Cloud managed services. The On-Cloud service group is not a managed middleware option. Do not treat a reachable external database or another replacement product as a supported configuration.
 
 For legacy deployments, see the [command-line compatibility reference](#_5-1-2-databases-and-middleware). It does not apply to ClusterD.
 
@@ -86,7 +86,8 @@ For legacy deployments, see the [command-line compatibility reference](#_5-1-2-d
 | Direction | Protocol / port | What to prepare |
 | --- | --- | --- |
 | Installer → ClusterD | TCP `18093` (default HTTP) | Allow access only from trusted operations networks |
-| ClusterD → AGIOne target nodes | SSH TCP `22` by default, or the configured port | Verify private connectivity from the control host, directly or through the configured bastion |
+| ClusterD → maintenance node | SSH TCP `22` by default, or the configured port | Use the maintenance node's SSH endpoint as reachable from ClusterD |
+| Maintenance node → AGIOne target nodes | SSH TCP `22` by default, or the configured port | Verify the maintenance node can reach each target. If it shares a host with the first node, use the wizard to confirm whether the address and SSH credentials can be reused. |
 | AGIOne nodes ↔ AGIOne nodes | Internal cluster traffic for the selected release and topology | Plan private routing and firewall rules. Do not expose middleware or internal Kubernetes ports publicly. |
 | Users → AGIOne | HTTPS TCP `18090` by default; HTTP TCP `18091` only when enabled | Allow the configured listener and use the URL on the deployment details page. If production uses a domain or external load balancer, verify DNS, TLS, and health checks separately. |
 | AGIOne → compute cluster | Kubernetes API and configured compute service ports | Open only when onboarding compute nodes. See [Prepare for Compute Onboarding](./deployment-requirements-for-managing-compute-nodes). |
@@ -148,15 +149,15 @@ Each compute cluster exposes the following ports to the management plane through
 
 - [ ] Choose the AGIOne topology and node count. Record each machine's architecture, OS, CPU, memory, and SSH settings.
 - [ ] Budget separately for ClusterD downloads, extraction, data, and offline precheck space, and for AGIOne data on each target node.
-- [ ] Decide whether each node uses an empty disk or an existing filesystem. Do not initialize a disk that holds data.
-- [ ] Verify SSH from the control host, private connectivity between nodes, time synchronization, and non-overlapping Pod and Service networks.
+- [ ] Decide whether each node uses a dedicated data device or an existing filesystem. Never initialize a disk with data that must be kept.
+- [ ] Verify SSH from ClusterD to the maintenance node and from there to the target nodes. Check private connectivity between nodes, time synchronization, and non-overlapping Pod and Service networks.
 - [ ] Confirm online or offline release assets for the target architecture. Obtain the trusted checksum for offline delivery.
 - [ ] Plan the AGIOne entry point, DNS, TLS certificates, and log storage. If onboarding compute nodes, check their drivers, networking, and storage separately.
 - [ ] Run precheck with the actual deployment settings. Resolve technical blockers and rerun precheck with those settings before installing.
 
 When ready, continue to [Install AGIOne](./clusterd-agione-best-practices).
 
-## Appendix: Command-Line Compatibility Reference (Being Phased Out)
+## Appendix: Command-Line Compatibility Reference (Discontinued)
 
 This matrix applies only to existing deployments using `./agione install`. It does not define what ClusterD supports.
 

@@ -17,28 +17,23 @@ An inference template relates a model version to an adapted framework version. N
 
 ## Entry
 
-- **Role:** Operator
-- **Menu:** On-Prem > Templates > Inference Templates
-- **Route:** `/powerone/fast-build-v2/inference-templates`
+- **Role:** Operator (prepare models, frames, and VRAM baselines); User side (select deployable templates)
+- **Menu:** On-Prem > Templates > Models / Frames (with `VRAM Factor Configuration` in the header)
+- **Routes:** `/powerone/fast-build-v2/models`, `/powerone/fast-build-v2/frameworks`, `/powerone/fast-build-v2/vram-factor-forms`
 
 ## Steps
 
-1. Open [Model Configuration](../../../../usermanual/ai-infra-on-prem/operator/templates/models/) and confirm that model name, type, storage location, and state are available.
+1. Open [Models](../../../../usermanual/ai-infra-on-prem/operator/templates/models/) and click **Add model** (using **Platform Curated Models** or **Custom Bespoke Model**) to confirm model name, category, file status, and linked cluster availability.
 
 ![Confirm that model configuration is selectable](./images/models-models.png)
 
-2. Open [Frames](../../../../usermanual/ai-infra-on-prem/operator/templates/frames/) and confirm that framework version and runtime image support the target NPU.
-3. Open [VRAM Config](../../../../usermanual/ai-infra-on-prem/operator/templates/vram-config/) and confirm one-card and multi-card memory requirements for the parameter scale, precision, and parallel method.
+2. Open [Frames](../../../../usermanual/ai-infra-on-prem/operator/templates/frames/) and click **VRAM Factor Configuration** to open [VRAM Factor Configuration](../../../../usermanual/ai-infra-on-prem/operator/templates/vram-config/). Check **Framework Quantization**, **KV Cache VRAM per Token**, plus NPU entries in **Supported Inference Framework Parameters** and **Accelerator tuning examples**.
 
 ![Review VRAM estimation by model precision and scale](./images/vram-config-vram-config.png)
 
-4. Return to **On-Prem > Templates > Inference Templates**, select **Create Inference Template**, choose **Model** and the required **Model Version**, select a compatible **Framework Version**, verify the template name, and select **Save**. The same model-version/framework-version combination cannot be created twice.
-5. Open template details and locate the combination in **Model Version Switch** and **Framework Relations**. Check the runtime image in **LINKED FRAMEWORK INFO**, **TEMPLATE EXTRA PARAMETERS**, **BOUND ACCELERATORS**, and the linked VRAM factor form.
-6. The list’s **Deployable/Undeployable** state is distinct from a framework relation’s **Available** state. Do not treat switching an entire template to Available as a creation step; verify dependencies and each relation instead.
-7. Card count and the actual resource plan are confirmed with business parameters and specifications in the user deployment wizard. The create-template dialog has no card-count, port, or health-check fields; framework commands and service exposure belong to **Frames**.
-8. Use an approved test deployment to check accelerator model, count, memory, and startup. Saving a template does not prove a running service.
-
-![Inference templates](./images/inference-templates-inference-templates.png)
+3. Return to **Frames** and maintain the target version's `KV Cache Quantization`, container image and tag, `Startup commands (optional)` (with `Use the image entrypoint`), and `Service Access` ports and Health check API so unavailable reasons clear and the badge turns `Available`.
+4. Switch to the user-side [Templates](../../../../usermanual/ai-infra-on-prem/user/model-deployment/templates/), confirm the model and target NPU show as `Deployable`, and verify card counts and recommended flavors across the 4-step `Business Parameters` flow.
+5. Run an approved test deployment to verify accelerator model, card count, memory, and startup; saving configuration does not prove a running service.
 
 
 
@@ -71,4 +66,7 @@ Check the results below; resolve failed items using the troubleshooting section 
 
 ## User Manual
 
-[Inference Templates](/usermanual/ai-infra-on-prem/operator/templates/inference-templates/)
+- [Models](/usermanual/ai-infra-on-prem/operator/templates/models/)
+- [Frames](/usermanual/ai-infra-on-prem/operator/templates/frames/)
+- [VRAM Factor Configuration](/usermanual/ai-infra-on-prem/operator/templates/vram-config/)
+- [Templates (User)](/usermanual/ai-infra-on-prem/user/model-deployment/templates/)

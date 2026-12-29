@@ -33,15 +33,14 @@ After the operator provides the available component and region scope, a user wit
 ### 3. Select Storage for the Workload
 
 - For object data, open [Object Storage](../../../usermanual/ai-infra-on-prem/operator/resource-pools/object-storage/), select **Register**, choose a provider, enter credentials, endpoint or provider region, and source name, then select **Account preflight**. Capacity, bucket limits, and pricing are maintained afterward through **Configure limits**, not in the register form.
-- Keep the [Block Storage](../../../usermanual/ai-infra-on-prem/operator/resource-pools/block-storage/) and [File Storage](../../../usermanual/ai-infra-on-prem/operator/resource-pools/file-storage/) references, but first confirm that the current environment exposes the capability. If the entry only shows an unavailable-feature notice, do not proceed with registration or mounting. A menu entry or historical screenshot is not proof of availability.
-- For existing shared directories, verify actual mount configuration in **Clusters > Configuration > Shared Storage**. This is not the same entry as registering a file-storage component.
+- For existing shared directories, verify actual mount configuration in **Clusters > Configuration > Shared Storage**.
 
 ![Register object storage](./images/object-storage-register.png)
 
 
 ### 4. Bind the Region and Run a Combined Validation
 
-In **Regions & Zones**, verify the image component and optional object-storage binding. The current region details do not expose file- or block-storage binding sections. Check other mounts in cluster or instance configuration only where the capability is available. Create a minimal test workload and validate image pull, startup, volume mounting, or object access. After it ends, confirm data-retention and resource-reclaim behavior.
+In **Regions & Zones**, verify the image component and optional object-storage binding. Check shared directory mounts in **Clusters > Configuration > Shared Storage** or instance settings. Create a minimal test workload and validate image pull, startup, volume mounting, or object access. After it ends, confirm data-retention and resource-reclaim behavior.
 
 Before deleting or replacing an image service or storage component, check the component's downstream region, cluster, template, and workload dependencies. Remove or migrate those dependencies first; otherwise later image pulls, mounts, or object access may fail.
 

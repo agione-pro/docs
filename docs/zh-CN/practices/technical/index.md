@@ -33,4 +33,4 @@
 | [New API](./new-api/) | 在 New API 中接入 AGIOne 豆包视频生成模型 |
 | [Open WebUI](./open-webui/) | 使用 Open WebUI 创建模型对话 |
 | [OpenClaw](./openclaw/) | 将 AGIOne 集成到 OpenClaw |
-| [九问 WorkSwarm](./workswarm/) | 在九问 WorkSwarm 左栏查看 AGIOne 模型与额度 |
+| [九问 WorkSwarm](./workswarm/) | 在九问 WorkSwarm 的设置中通过系统扩展查询 AGIOne 模型与额度 |

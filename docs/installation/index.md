@@ -9,26 +9,28 @@ This section contains deployment, configuration, and acceptance documentation fo
 
 ## Documents
 
-Read the [Overview](./agione-deployment-requirements) first, then follow the two tracks below. Use the install documents for both AGIOne and compute onboarding.
+Read the [Overview](./agione-deployment-requirements) first, then follow the deployment path that applies to you. New AGIOne deployments use the ClusterD graphical installation path below.
 
 | Document | Purpose |
 | --- | --- |
 | [Overview](./agione-deployment-requirements) | Deployment shape, capacity, and network planning |
 
-### Install AGIOne
+### Install AGIOne Graphically
 
 | Document | Purpose |
 | --- | --- |
-| [Install AGIOne](./clusterd-agione-best-practices) | Install, precheck, and accept AGIOne through the Web wizard |
+| [Install AGIOne with ClusterD](./clusterd-agione-best-practices) | The only supported path for new AGIOne deployments: install, precheck, and accept AGIOne through the Web wizard |
 
-Command-line installation is being retired. Environments that still use `./agione` are covered below:
+### Historical Command-Line Reference
+
+The production download page no longer provides the AGIOne command-line installer. Do not use the documents below for a new deployment. They are retained only for existing environments that already use `./agione` and need to complete maintenance or review historical configuration.
 
 | Document | Purpose |
 | --- | --- |
-| [Pre-install Check](./agione-precheck-environment-check) | Environment check before `./agione quick` or `./agione install` |
-| [Single-Node Install](./agione-quick-install) | Command-line installation and handover on one host |
-| [Multi-Node Install](./agione-multi-node-install) | Host-mode multi-node command-line installation |
-| [Configuration Fields](./agione-install-config-reference) | Field reference for `/root/agione-install.yml` |
+| [Pre-install Check](./agione-precheck-environment-check) | Historical environment check for an existing `./agione` deployment |
+| [Single-Node Install](./agione-quick-install) | Historical single-node command-line installation reference |
+| [Multi-Node Install](./agione-multi-node-install) | Historical host-mode multi-node reference |
+| [Configuration Fields](./agione-install-config-reference) | Historical `/root/agione-install.yml` field reference |
 
 ### Onboard Compute
 
@@ -36,7 +38,7 @@ Command-line installation is being retired. Environments that still use `./agion
 | --- | --- |
 | [Before You Start](./deployment-requirements-for-managing-compute-nodes) | Whether accelerators, operating systems, capacity, and network are ready |
 | [Install Compute](./quick-install-with-agione-clusterd) | Onboard GPU / NPU nodes and activate components from the Web interface |
-| [Command-Line Install](./quick-install-for-managing-compute-nodes) | Install the compute cluster from the command line and run basic validation |
+| [Compute Cluster CLI](./quick-install-for-managing-compute-nodes) | Prepare a Kubernetes compute cluster and its components; this does not install the AGIOne platform |
 
 ### After Deployment
 

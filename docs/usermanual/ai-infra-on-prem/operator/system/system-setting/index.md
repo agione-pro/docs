@@ -1,8 +1,8 @@
 # System Setting
 
 ::: info Document Information
-Version: v2.3
-Updated: 2026-11-16
+Version: v2.4
+Updated: 2026-12-18
 :::
 
 ## Feature Overview
@@ -45,7 +45,7 @@ Use this page to review the configuration groups on the left and the configurati
 
 ![System Setting](./images/manual-system-setting.png)
 
-The figure shows the existing System Setting overview. The current operator Demo directory has 13 configuration groups, including `Example data`; the directory detail below shows this current list.
+The figure shows the System Setting overview. The left directory contains 13 configuration groups, including `Example data`; the directory detail below shows this current list.
 
 ![Current system configuration directory](./images/system-groups-current.png)
 
@@ -87,7 +87,7 @@ The figure shows the User-visible diagnosis events control and its Disabled/Enab
 
 #### Notes
 
-- `Reset key` is a write action. It is available in the current operator Demo, but availability is not permission to reset it. Never click it during a read-only review; its confirmation and outcome remain unverified.
+- `Reset key` is a write action. Availability on the page is not permission to reset it. Never click it during a read-only review; its confirmation and outcome remain unverified.
 - Gateway addresses, signing keys, and internal endpoints must not be written into documentation, screenshots, tickets, or chats.
 
 ### Review Job Scheduling And Resource Governance Configuration
@@ -144,31 +144,59 @@ Use the `Job runtime and storage` group to confirm the workload form used by job
 - The system disk limit, shared memory size, and default bandwidth determine the resources a job can request. Confirm node capacity and quota impact before relaxing them.
 - Changing `Job types using Deployment` changes the scheduling form of jobs. The page shows the currently selected tags.
 
-### Review Template Framework Start Commands Configuration
+### Review Internal Image Configuration
 
 #### Applicable Scenarios
 
-Use the `Template framework start commands` group to confirm the default start command template delivered to a job for a given inference framework version.
+Use the `Internal image configuration` group to confirm the platform internal image registry address and the inference starter image path.
 
 #### Steps
 
 1. Go to `On-Prem > System > System Setting`.
-2. In the group list on the left, click `Template framework start commands`.
-3. Select the target framework in the tab strip above the group, then select the target version in the `Framework version` list on the left. The current capture shows `default` selected.
-4. Check the command and its parameter placeholders in the `Main node command` panel, such as `${modelName}`, `${servedModelName}`, `${nodeNum}`, and `${prefixExtraParamString}`.
-5. Check the command in the `Worker node command` panel. Its address takes the form `job-cluster-${id}:6379`, which is how a worker node rejoins the Ray cluster on the main node.
+2. In the group list on the left, click `Internal image configuration`.
+3. Check the current value and format hint of `Internal image registry`: the address must omit `http://` and `https://`, and changes apply only to newly created pods; record it as `<internal address>` outside the console.
+4. Check the current value and hint of `Inference starter image path`: leaving it empty skips mounting the inference starter.
 
-![Template framework start commands group: main node and worker node commands for vLLM default version](./images/template-framework-startup-command.png)
+![Internal image configuration group: internal image registry and inference starter image path](./images/internal-image-config.png)
+
+The figure shows the `Internal image configuration` group in System Setting with the internal image registry and inference starter image path settings.
 
 #### Result Validation
 
-- After you switch the framework tab or an entry in `Framework version`, both command panels change to the selected version.
-- Parameter placeholders stay unchanged and are not replaced with a concrete model name or node count.
+- Selecting `Internal image configuration` displays `Internal image registry` and `Inference starter image path` with inline edit entries.
+- The registry value omits URL schemes and both field descriptions remain visible.
 
 #### Notes
 
-- This command template directly determines how a new job starts. A change affects every later job that uses the version, so run it through the change process.
-- The full framework tab set, the meaning of the number behind a tab, and the version hierarchy are not fully captured.
+- Changing `Internal image registry` affects only newly created pods and does not alter existing running instances.
+- Leaving `Inference starter image path` empty skips mounting the starter; assess the impact on model deployment startup and follow the change process before editing.
+
+### Review Example Data Configuration
+
+#### Applicable Scenarios
+
+Use the `Example data` group to confirm whether built-in platform examples are loaded from the database or from an online static data source directory.
+
+#### Steps
+
+1. Go to `On-Prem > System > System Setting`.
+2. In the group list on the left, click `Example data`.
+3. Check the selected option of the `Example Data Source` segmented control (`Database` or `Online Data Source`); the hint explains that online data is read by convention on the frontend without server-side filtering.
+4. Check the directory URL under `Online Example Data Source URL` (points to the `powerone-static-data` directory, with a trailing slash appended automatically; record as `<internal address>` outside the console).
+
+![Example data group: example data source and online example data source URL](./images/example-data.png)
+
+The figure shows the `Example data` group in System Setting with the source selector and online directory URL setting (with internal address sanitized).
+
+#### Result Validation
+
+- Selecting `Example data` displays both `Example Data Source` and `Online Example Data Source URL` with the inline edit icon.
+- When `Online Data Source` is selected, the directory path format and trailing-slash note are visible.
+
+#### Notes
+
+- Changing the example source or URL affects how frontend static examples load; obtain change approval and verify reachability before editing.
+- Never write real internal IP addresses or private static-data hostnames into documentation or screenshots.
 
 ### Review VRAM Calculation Configuration
 
@@ -450,7 +478,10 @@ An em dash means that the original reference does not separately specify that it
 | `Default shared memory size` | — | Inline edit (capacity) | `4Gi` | Group: `Job runtime and storage`；Default shared memory size when none is specified. |
 | `Cluster SHM size map` | — | Inline edit (table) | `<cluster ID>` | Group: `Job runtime and storage`；Columns `Cluster ID`, `XPU count`, `SHM size`. |
 | `Default pod bandwidth` | — | Inline edit (bandwidth) | `10M` | Group: `Job runtime and storage`；Default network bandwidth of a pod. |
-| `Framework version base commands` | — | Tabs, version list, code panels | `<value>` | Group: `Template framework start commands`；Split into `Main node command` and `Worker node command`, with placeholders such as `${modelName}`. |
+| `Internal image registry` | — | Inline edit | `<internal address>` | Group: `Internal image configuration`; omit `http://` and `https://`, applies to newly created pods. |
+| `Inference starter image path` | — | Inline edit | `<image-path>` | Group: `Internal image configuration`; leave empty to skip mounting the starter. |
+| `Example Data Source` | — | Segmented control (2) | `Online Data Source` | Group: `Example data`；Switches sample loading between `Database` and `Online Data Source`. |
+| `Online Example Data Source URL` | — | Inline edit (pencil icon) | `<internal address>` | Group: `Example data`；Directory URL for `powerone-static-data`, trailing slash appended automatically. |
 | `Framework VRAM reserve rules` | — | Inline edit (table) | `<number>` | Group: `VRAM calculation`；Columns `Model classification`, `Modality conditions`, `Minimum reserve`, `Reserve ratio`, `Enabled`. |
 | `Cloud region name mappings` | — | Inline edit (table) | `<value>` | Group: `Cloud region localization`；Columns `Cloud provider`, `Region ID`, `Locale`, `Translated name`. |
 | `Page section timestamps` | — | Inline edit (table) | `<date>` | Group: `Frontend page configuration`；Columns `Page section` and `Timestamp`, one update time per section. |

@@ -111,14 +111,14 @@ On-Prem 与 On-Cloud 的资产组成不同，分别服务于本地算力部署�
 
 | 部署范围 | 组成 | 用户手册入口 |
 |---|---|---|
-| **On-Prem** | 模型配置、显存测算、框架配置、推理模板 | [模型配置](../../usermanual/ai-infra-on-prem/operator/templates/models/) / [显存测算](../../usermanual/ai-infra-on-prem/operator/templates/vram-config/) / [框架配置](../../usermanual/ai-infra-on-prem/operator/templates/frames/) / [推理模板](../../usermanual/ai-infra-on-prem/operator/templates/inference-templates/) |
+| **On-Prem** | 模型配置、框架配置、显存测算配置 | [模型配置](../../usermanual/ai-infra-on-prem/operator/templates/models/) / [框架配置](../../usermanual/ai-infra-on-prem/operator/templates/frames/) / [显存测算配置](../../usermanual/ai-infra-on-prem/operator/templates/vram-config/) |
 | **On-Cloud** | 推理镜像、推理框架、模型库；模型库继续关联元模型、云侧部署点、云上模型、算力方案和输出配置 | [推理镜像](../../usermanual/ai-infra-on-cloud/operator/deploy-assets/runtime-images/) / [推理框架](../../usermanual/ai-infra-on-cloud/operator/deploy-assets/frameworks/) / [模型库](../../usermanual/ai-infra-on-cloud/operator/deploy-assets/models/) |
 
 ### 2.1 AI Infra On-Prem
 
 #### 2.1.1 能力概述
 
-AGIOne 通过模型配置、显存测算、框架配置和推理模板沉淀可复用的本地部署参数。模板是否可用取决于运营方配置、目标模型、算力规格、镜像和推理引擎验证结果。
+AGIOne 通过模型配置、框架配置与显存测算规则沉淀可复用的本地部署参数。用户在部署模板中选择模型后，平台结合目标模型版本、算力规格、镜像与推理引擎验证结果自动匹配可部署方案。
 
 #### 2.1.2 内置模型模板示例
 

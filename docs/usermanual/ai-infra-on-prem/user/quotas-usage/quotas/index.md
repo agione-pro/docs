@@ -79,7 +79,7 @@ The following figure shows the overall page layout.
 ![Quotas](./images/quotas-list.png)
 
 2. In `Quota Usage Overview`, check `Total`, `Used`, `Available`, and `Usage Rate` for each `Resource` row.
-3. For a resource row without an upper limit, `Total` and `Available` show `Unlimited`, and `Usage Rate` shows `∞ Unlimited`.
+3. For a resource row without an upper limit, `Total` and `Available` show `Unlimited`, and `Usage Rate` shows `Unlimited`.
 4. In `Accelerator Models`, check `Total`, `Used`, and `Available` under `Spec Quota` for each `Model` row.
 
 #### Result Validation
@@ -179,7 +179,7 @@ Use this operation to judge which resource is near its limit, or to prepare the 
 
 1. Go to `On-Prem > Quotas & Usage > Quotas`.
 2. In `Quota Usage Overview`, locate the resource rows with a high `Usage Rate`.
-3. A resource row whose `Usage Rate` shows `∞ Unlimited` has no upper limit and is not judged by usage rate.
+3. A resource row whose `Usage Rate` shows `Unlimited` has no upper limit and is not judged by usage rate.
 4. In `Accelerator Models`, confirm which model the risk is concentrated on.
 5. If an increase is required, contact the operator to adjust the quota and prepare the business justification.
 
@@ -211,7 +211,7 @@ The query group lists the real controls of the page filter area. "As needed" des
 | `Total` | System-generated | Number / capacity | `5 AI card(s)` | Upper limit currently available. Shows `Unlimited` when no limit is set. |
 | `Used` | System-generated | Number / capacity | `1 AI card(s)` | Quota already consumed by current occupation. |
 | `Available` | System-generated | Number / capacity | `4 AI card(s)` | Quota still available for resource creation. Shows `Unlimited` when no limit is set. |
-| `Usage Rate` | System-generated | Percentage | `20%` | Ratio of Used to Total. Shows `∞ Unlimited` when no limit is set. |
+| `Usage Rate` | System-generated | Percentage | `20%` | Ratio of Used to Total. Shows `Unlimited` when no limit is set. |
 | `Model` | System-generated | Text | `Other Models` | Grouped model label shown by the platform. |
 | `Spec Quota` | System-generated | Group | `Total` / `Used` / `Available` | The three quota values shown per model. |
 

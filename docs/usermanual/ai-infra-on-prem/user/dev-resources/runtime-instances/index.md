@@ -38,7 +38,7 @@ Confirm that the task needs a new runtime instance, and then follow the recommen
 1. The current account has permission to create runtime instances.
 2. Available images and specifications exist.
 3. Training scripts, model files, or input data have been prepared.
-4. Output directories have been planned to object storage, file storage, or shared directories.
+4. Output directories have been planned to object storage or shared directories.
 5. Startup commands do not contain real keys, passwords, tokens, or AK/SK.
 
 ## Page Description

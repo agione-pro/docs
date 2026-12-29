@@ -35,7 +35,7 @@ Kubernetes 是容器编排平台；GPU 为图形处理器，NPU 为神经网络�
 | 2. 识别卡型 | NPU 型号、单卡显存和调度资源 key 口径统一 |
 | 3. 接入集群 | 集群和节点可用，硬件清单中的目标设备全部被发现 |
 | 4. 建立规格 | 所需资源档位与实际调度拓扑匹配 |
-| 5. 验证下游 | 推理模板或测试作业能够选择并申请目标规格 |
+| 5. 验证下游 | 模型配置、框架配置与显存测算完成联动，部署模板或测试作业可选择目标规格 |
 
 ## 开始前准备
 
@@ -49,7 +49,7 @@ Kubernetes 是容器编排平台；GPU 为图形处理器，NPU 为神经网络�
 2. [维护加速卡型号](./accelerator-management/)
 3. [接入集群并核对设备](./cluster-onboarding/)
 4. [配置规格指标与资源规格](./resource-specifications/)
-5. [构建推理模板](../on-prem-inference-template/)
+5. [准备部署模板与框架配置](../on-prem-inference-template/)
 6. [配置配额并监控资源](../on-prem-resource-metering-monitoring/)
 
 ## 文档索引
@@ -71,10 +71,10 @@ Kubernetes 是容器编排平台；GPU 为图形处理器，NPU 为神经网络�
 | 1 | 地域和可用区已建立，并可供集群注册选择。 |
 | 2 | 集群状态可用，节点状态正常。 |
 | 3 | 平台识别的目标设备数量与硬件清单一致。 |
-| 4 | 资源规格能够被推理模板或测试作业选择。 |
+| 4 | 资源规格能够被部署模板或测试作业选择。 |
 
 ## 相关场景
 
-- [异构卡纳管：推理模板构建](../on-prem-inference-template/)
+- [异构卡纳管：部署模板与框架准备](../on-prem-inference-template/)
 - [异构卡纳管：模型部署与状态检查](../on-prem-model-deployment-status/)
 - [异构卡纳管：资源计量与监控](../on-prem-resource-metering-monitoring/)

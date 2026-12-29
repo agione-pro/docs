@@ -3,10 +3,12 @@
 :::: info 文档信息
 版本：v1.0
 更新日期：2026-07-13
-事实来源：当前安装指南
+适用范围：仅供既有环境参考
 ::::
 
-本文档用于在 AGIOne 本地部署或云原生部署前，判断环境是否满足安装部署前置条件，识别交付风险，并输出整改与上线清单。
+::: warning 历史调研资料，仅供既有环境参考
+本文和下载模板记录早期交付流程。AGIOne 命令行安装方式已停用；新部署请先按[部署综述](../../installation/agione-deployment-requirements)规划资源，再通过 [ClusterD 向导](../../installation/clusterd-agione-best-practices#_4-8-第-2-步-执行环境检查)运行环境检查。不要将下文要求套用到 ClusterD。
+:::
 
 > 📥 **下载可填写模板：** <a href="/downloads/AGIOne%E7%8E%AF%E5%A2%83%E5%BF%AB%E9%80%9F%E8%B0%83%E7%A0%94%E8%AE%B0%E5%BD%95%E8%A1%A8.xlsx" download>环境快速调研记录表 (.xlsx)</a>
 
@@ -219,7 +221,7 @@
 ## 相关文档
 
 - [安装指南](../../installation/)
-- [安装前环境检查](../../installation/agione-precheck-environment-check)
+- [ClusterD 环境检查](../../installation/clusterd-agione-best-practices#_4-8-第-2-步-执行环境检查)
 - [网络规划](../technical/network)
 - [支持矩阵](../limitations/support-matrix)
 - [需求快速调研](./quick-requirement-investigation)

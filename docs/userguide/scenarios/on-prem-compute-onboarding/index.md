@@ -35,7 +35,7 @@ Kubernetes is a container orchestration platform. GPU means graphics processing 
 | 2. Identify the model | NPU model, per-card memory, and scheduler resource key use one definition |
 | 3. Onboard the cluster | Cluster and nodes are available and all target devices in the hardware inventory are discovered |
 | 4. Create plans | Required specifications match the real scheduling topology |
-| 5. Verify downstream use | An inference template or test workload can select and request the plan |
+| 5. Verify downstream use | Model, frame, and VRAM configurations align so deployment templates or test workloads can select the plan |
 
 ## Before You Start
 
@@ -49,7 +49,7 @@ Kubernetes is a container orchestration platform. GPU means graphics processing 
 2. [Maintain Accelerator Models](./accelerator-management/)
 3. [Onboard the Cluster and Verify Devices](./cluster-onboarding/)
 4. [Configure Metrics and Resource Specifications](./resource-specifications/)
-5. [Build an Inference Template](../on-prem-inference-template/)
+5. [Prepare Deployment Templates & Frames](../on-prem-inference-template/)
 6. [Configure Quotas and Monitoring](../on-prem-resource-metering-monitoring/)
 
 ## Document Index
@@ -71,10 +71,10 @@ Confirm the results below before moving on; use the linked procedure to resolve 
 | 1 | The region and availability zone exist and are selectable during cluster registration. |
 | 2 | The cluster and nodes are available. |
 | 3 | {{DOCS_PRODUCT_NAME_EN}} reports the target device count expected in the hardware inventory. |
-| 4 | Inference templates or test workloads can select the new resource specifications. |
+| 4 | Deployment templates or test workloads can select the new resource specifications. |
 
 ## Related Scenarios
 
-- [On-Prem Inference Template Building](../on-prem-inference-template/)
+- [On-Prem Deployment Template & Frame Preparation](../on-prem-inference-template/)
 - [On-Prem Model Deployment and Status Checks](../on-prem-model-deployment-status/)
 - [On-Prem Resource Metering and Monitoring](../on-prem-resource-metering-monitoring/)

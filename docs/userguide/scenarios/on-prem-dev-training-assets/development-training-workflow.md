@@ -32,7 +32,7 @@ Before users start the steps below, the Platform Operator confirms the available
 
 ## Procedure
 
-1. Prepare available persistent storage and verify data and output locations. If File Storage only shows an unavailable-feature notice, do not assume shared-directory creation or mounting is available. Ask the administrator to confirm access through existing cluster shared storage or object storage. See [Object Storage](../../../usermanual/ai-infra-on-prem/user/storage/object-storage/) and [File Storage](../../../usermanual/ai-infra-on-prem/user/storage/file-storage/).
+1. Prepare available persistent storage and verify data and output locations. Use [Object Storage](../../../usermanual/ai-infra-on-prem/user/storage/object-storage/) for datasets and outputs, or ask the administrator to confirm access through cluster shared storage mounts.
 2. Prepare or select a versioned runtime image that the target region can pull. See [Images](../../../usermanual/ai-infra-on-prem/user/extensions/images/).
 3. Open [Online IDE](../../../usermanual/ai-infra-on-prem/user/dev-resources/online-ide/), select **Create IDE**, choose Single Node or Cluster, then **Fill Parameters**. Verify region, project, image version, resource specification, and storage settings. Select **Create** and verify the service entry in instance details.
 
@@ -50,7 +50,7 @@ Before users start the steps below, the Platform Operator confirms the available
 | Asset | Recommended Location | Do Not Keep Only In |
 | --- | --- | --- |
 | Code and configuration | Version control and persistent workspace | Ephemeral container directory |
-| Datasets | Object or file storage | Local temporary disk |
+| Datasets | Object storage or cluster shared storage | Local temporary disk |
 | Runtime environment | Versioned image | Manual installation notes |
 | Model weights | Controlled object storage or model directory | One instance filesystem |
 | Logs and outputs | Persistent output directory | Terminal scrollback |
